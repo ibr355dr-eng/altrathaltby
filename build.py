@@ -378,6 +378,13 @@ def build_mizaj():
           "اختبار قصير يكشف مزاجك الغالب ونسبة الدموي والصفراوي والبلغمي والسوداوي فيك، على طريقة الطب العربي القديم.", "/mizaj/", body, "/mizaj/", jsonld=ld))
 
 
+def build_mukhtasar():
+    # المرآة المختصرة: صفحة تجريبية مستقلة، غير مفهرسة، تحفظ النتائج في جدول Google إن وُضع رابطه في الإعدادات
+    t = (SITE / "mizaj/mukhtasar.html").read_text(encoding="utf-8")
+    url = (CFG.get("mirror_sheet_url") or "").strip()
+    write("mizaj/mukhtasar/index.html", t.replace("%%SHEET_URL%%", url.replace("'", "")))
+
+
 def build_about():
     items = "".join(f'<li><span>{l}</span><a href="{u}">{ESC(t)}</a></li>' for l, u, t in contact_links())
     body = (page_hero("عن الموقع", CFG["tagline"]) + f'<div class="wrap page"><div class="prose">'
@@ -426,6 +433,7 @@ def main():
     build_home(research, cats)
     build_categories(research, cats)
     build_mizaj()
+    build_mukhtasar()
     build_about()
     build_404()
     urls += [(build_research(m), m["date"]) for m in research]
