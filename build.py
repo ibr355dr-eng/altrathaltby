@@ -383,6 +383,8 @@ def build_mukhtasar():
     t = (SITE / "mizaj/mukhtasar.html").read_text(encoding="utf-8")
     url = (CFG.get("mirror_sheet_url") or "").strip()
     write("mizaj/mukhtasar/index.html", t.replace("%%SHEET_URL%%", url.replace("'", "")))
+    m = (SITE / "mizaj/mizan.html").read_text(encoding="utf-8")
+    write("mizaj/mizan/index.html", m.replace("%%SHEET_URL%%", url.replace("'", "")))
 
 
 def build_about():
