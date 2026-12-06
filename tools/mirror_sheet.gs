@@ -28,6 +28,7 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const d = JSON.parse(e.postData.contents);
+    if (d && d.v === 2) return writeReadable(d);
     if (!d || d.v !== 1) return ContentService.createTextOutput('bad');
     const ss = SpreadsheetApp.openById(SHEET_ID);
     const sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);
@@ -47,4 +48,30 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// النسخة المقروءة: كل سؤال في عمود باسمه، والجواب بلفظه كما رآه العميل، والنتيجة بنصها
+const READABLE = { mizan: 'مرآة ميزان العروق' };
+function writeReadable(d) {
+  const name = READABLE[d.sheet];
+  if (!name || !Array.isArray(d.cols)) return ContentService.createTextOutput('bad');
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sh = ss.getSheetByName(name);
+  if (!sh) { sh = ss.insertSheet(name); sh.setRightToLeft(true); }
+  let head = sh.getLastRow() === 0 ? ['الوقت'] : sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+  const row = new Array(head.length).fill('');
+  row[0] = new Date();
+  d.cols.slice(0, 60).forEach(function (c) {
+    if (!Array.isArray(c)) return;
+    const h = cell(c[0], 60);
+    if (!h) return;
+    let i = head.indexOf(h);
+    if (i < 0) { head.push(h); row.push(''); i = head.length - 1; }
+    const v = c[1];
+    row[i] = typeof v === 'number' ? v : cell(v, h === 'النتيجة كما ظهرت' ? 5000 : 300);
+  });
+  sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold');
+  sh.setFrozenRows(1);
+  sh.appendRow(row);
+  return ContentService.createTextOutput('ok');
 }

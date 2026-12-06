@@ -451,13 +451,27 @@ function resultText(){
   return L.join('\n');
 }
 const SHEET_URL='%%SHEET_URL%%';
+const NM={h1:'اللمس',h2:'العروق',hr:'الشعر',h4:'زيادة الوزن',h8:'سرعة الغضب',m1:'العضل',m2:'البدن',m7:'الجلد',h3:'الصدر',h7:'حدة الغضب',h6:'النشاط',m3:'المفاصل',m5:'الحفظ والتخيّل',m6:'الصبر على التعب',m4:'بقاء الغضب'};
 function sendSheet(){
   if(!LAST||!/^https?:\/\//.test(SHEET_URL))return;
-  const rec=Object.assign({v:1},LAST,{name:document.getElementById('pname').value.trim().slice(0,60),lawn:LAST.lawn&&COLORS[LAST.lawn]?COLORS[LAST.lawn][0]:''});
+  const lab=(x,v)=>{if(v===undefined)return '';if(v==='na')return 'لا أعرف';if(LAST.sel&&LAST.sel[x.id])return LAST.sel[x.id].join('، ');const o=x.o.find(o=>String(o[1])===String(v));return o?o[0]:String(v)};
+  const st=LAST.state||{};
+  const cols=[['الاسم',document.getElementById('pname').value.trim().slice(0,60)],['الجنس',LAST.sex==='f'?'أنثى':LAST.sex==='m'?'ذكر':''],['العمر',LAST.age],['الطول',LAST.hgt],['الوزن',LAST.wgt],['الكتلة',LAST.bmi==null?'':LAST.bmi],
+    ['اللون',LAST.lawn&&COLORS[LAST.lawn]?COLORS[LAST.lawn][0]:''],['الطبع',LAST.tab],['الحرارة',heatWord(LAST.h)],['الرطوبة',moistWord(LAST.m)],
+    ['الحال الآن',[st.x>0?'حرّ':st.x<0?'برد':'',st.y>0?'رطوبة':st.y<0?'يبس':''].filter(Boolean).join(' و')||'لا شيء']];
+  for(const x of [...CORE,...RES.h,...RES.m].map(byId).filter(x=>x.ax!=='x'||true)){let v=LAST.ans[x.id];let t=lab(x,v);if(x.id==='m2'&&LAST.m2auto){t=['قضيف','وسط','سمين'][Number(v)+1]+' (من الطول والوزن)'}cols.push([NM[x.id]||x.q,t])}
+  for(const x of ST)cols.push([x.id==='s1'?'الحال: أيهما يؤذيه':'الحال: جسمه الآن',lab(x,LAST.ans[x.id])]);
+  cols.push(['البدن مع العروق',M2AUTO?M2AUTO.why.replace(/^و/,''):'']);
+  const res=document.querySelector('#out .res');let txt='';
+  if(res){const L=[];for(const el of res.children){if(el.id==='saveNote')continue;
+    if(el.tagName==='OL'){for(const li of el.children){const src=li.querySelector('.src');const st=src?src.textContent.trim():'';L.push('• '+li.textContent.replace(st,'').trim()+(st?'\n  '+st:''))}}
+    else{const t=el.textContent.replace(/\s+/g,' ').trim();if(t)L.push(t)}}
+    txt=L.join('\n')}
+  cols.push(['النتيجة كما ظهرت',txt]);
   setSaveNote('جارٍ حفظ النتيجة…');
-  fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)})
-    .then(()=>setSaveNote('حُفظت نتيجتك. شكراً لك.'))
-    .catch(()=>setSaveNote('تعذّر حفظ النتيجة الآن.'));
+  fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({v:2,sheet:'mizan',cols})})
+  .then(()=>setSaveNote('حُفظت نتيجتك. شكراً لك.'))
+  .catch(()=>setSaveNote('تعذّر حفظ النتيجة الآن.'));
 }
 function autoSave(){
   if(!LAST)return;
