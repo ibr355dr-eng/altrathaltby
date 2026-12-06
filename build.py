@@ -379,10 +379,8 @@ def build_mizaj():
 
 
 def build_mukhtasar():
-    # المرآة المختصرة: صفحة تجريبية مستقلة، غير مفهرسة، تحفظ النتائج في جدول Google إن وُضع رابطه في الإعدادات
-    t = (SITE / "mizaj/mukhtasar.html").read_text(encoding="utf-8")
+    # مرآة ميزان العروق: صفحة مستقلة، غير مفهرسة، تحفظ النتائج في جدول Google إن وُضع رابطه في الإعدادات
     url = (CFG.get("mirror_sheet_url") or "").strip()
-    write("mizaj/mukhtasar/index.html", t.replace("%%SHEET_URL%%", url.replace("'", "")))
     m = (SITE / "mizaj/mizan.html").read_text(encoding="utf-8")
     write("mizaj/mizan/index.html", m.replace("%%SHEET_URL%%", url.replace("'", "")))
 
