@@ -319,7 +319,7 @@ def build_home(research, cats):
 <span class="kicker">{CFG['tagline']}</span>
 <h1>الطب العربي القديم<br><em>من كتبه الأصول</em></h1>
 <p class="lead">{CFG['description']}</p>
-<div class="actions"><a class="btn gold" href="#latest">تصفّح البحوث</a><a class="btn ghost" href="/mizaj/mizan/">اعرف مزاجك</a></div>
+<div class="actions"><a class="btn gold" href="#latest">تصفّح البحوث</a><a class="btn ghost" href="/mizaj/mizan/">مرآة المزاج</a></div>
 <p class="hero-quote">«العمر قصير، والصناعة طويلة، والوقت ضيق، والتجربة خطر، والقضاء عسر.»<br><small>أبقراط، الفصول</small></p>
 </div><div class="medal">{medal()}</div></div></section>
 <section class="pillars"><div class="wrap">
