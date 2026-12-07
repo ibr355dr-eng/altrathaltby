@@ -409,7 +409,7 @@ def main():
     if len(slugs) != len(set(slugs)):
         raise SystemExit("رابطان متشابهان لبحثين: " + ", ".join(s for s in slugs if slugs.count(s) > 1))
     last = max([m["date"] for m in research], default=TODAY)
-    urls = [("/", last), ("/about/", TODAY)] + [(f"/category/{c['slug']}/", last) for c in cats]
+    urls = [("/", last), ("/mizaj/mizan/", TODAY), ("/about/", TODAY)] + [(f"/category/{c['slug']}/", last) for c in cats]
     build_home(research, cats)
     build_categories(research, cats)
     build_mizaj()
