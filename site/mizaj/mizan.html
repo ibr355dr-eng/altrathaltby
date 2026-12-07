@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>المرآة المختصرة بميزان العروق | التراث الطبي</title>
+<title>مرآة المزاج | التراث الطبي</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
 <style>
@@ -70,7 +70,7 @@ body.limited .wrap>*:not(h1):not(#limitMsg):not(.note:first-child){display:none!
 <body>
 <div class="wrap">
 <p class="note"><a href="/">التراث الطبي</a> · <a href="/mizaj/">اختبار المزاج</a></p>
-<h1>المرآة المختصرة بميزان العروق</h1>
+<h1>مرآة المزاج</h1>
 <p class="lede">أسئلة قليلة عن طبعك الذي جُبلت عليه: أولها في الحرارة والبرودة لأنهما الكيفيتان الفاعلتان، وبهما يُقسم المزاج أولاً، ومنها العروق ويؤيدها الشعر. ثم أسئلة في الرطوبة واليبوسة، ومنها البدن يُحكم فيه مع العروق، وهما المنفعلتان، يفصلان بين الخلطين في الجهة التي حُسمت. فإن تعارضت أجوبتك زادتك المرآة أسئلة قليلة.</p>
 <p class="note">أجب بما هو عادتك منذ الصغر أو في شبابك، لا بما يعرض لك في مرض. ومن أجاب بـ«لا أعرف» لا يُحسب.</p>
 
@@ -459,7 +459,7 @@ function resultText(){
   if(!LAST)return '';
   const lab=(id,v)=>{const x=byId(id);if(!x)return v;const o=x.o.find(o=>String(o[1])===String(v));return o?o[0]:v};
   const L=[];
-  L.push('نتيجة المرآة المختصرة');
+  L.push('نتيجة مرآة المزاج');
   const nm=document.getElementById('pname').value.trim();if(nm)L.push('الاسم: '+nm);
   L.push('الطبع: '+LAST.tab);
   L.push('الحرارة: '+LAST.h+' | الرطوبة: '+LAST.m);
