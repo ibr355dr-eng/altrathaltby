@@ -163,7 +163,7 @@ def head(title, desc, path, og_type="website", jsonld=None, image=None):
 
 def masthead(active):
     links = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in NAV)
-    cta = f'<a class="cta" href="/mizaj/"{" aria-current=page" if active == "/mizaj/" else ""}>اختبار المزاج</a>'
+    cta = '<a class="cta" href="/mizaj/mizan/">مرآة المزاج</a>'
     return (f'<a class="skip" href="#main">تخطَّ إلى المحتوى</a><header class="masthead"><div class="wrap">'
             f'<a class="brand" href="/">{LOGO}<span><b>{CFG["name"]}</b><small>{CFG["tagline"]}</small></span></a>'
             f'<button class="icon-btn menu-btn" aria-label="القائمة" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById(\'nav\'),o=n.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',o)">{I_MENU}</button>'
@@ -177,7 +177,7 @@ def foot():
             f'<a class="brand" href="/">{LOGO}<span><b>{CFG["name"]}</b><small>{CFG["tagline"]}</small></span></a>'
             f'<p class="foot-about">{ESC(CFG["about"].split(chr(10))[0])}</p></div>'
             f'<div><h4>الأقسام</h4><ul>{cats}</ul></div>'
-            f'<div><h4>الموقع</h4><ul><li><a href="/mizaj/">اختبار المزاج</a></li><li><a href="/about/">عن الموقع</a></li><li><a href="/feed.xml">آخر البحوث (RSS)</a></li></ul>'
+            f'<div><h4>الموقع</h4><ul><li><a href="/mizaj/mizan/">مرآة المزاج</a></li><li><a href="/about/">عن الموقع</a></li><li><a href="/feed.xml">آخر البحوث (RSS)</a></li></ul>'
             f'<h4 style="margin-top:22px">تابعنا</h4><div class="socials">{soc}</div></div></div>'
             f'<div class="foot-bottom"><span>© {ar(date.today().year)}م {CFG["name"]}. جميع الحقوق محفوظة.</span><a href="/sitemap.xml">خريطة الموقع</a></div></div></footer>'
             '<button class="to-top" id="to-top" aria-label="إلى أعلى الصفحة" onclick="scrollTo({top:0})">↑</button>'
@@ -315,12 +315,11 @@ def build_home(research, cats):
                     f'<p>{c["desc"]}</p><span class="cnt">{("بحث واحد" if n == 1 else "بحثان" if n == 2 else ar(n) + (" بحوث" if n <= 10 else " بحثاً")) if (n := sum(1 for m in research if m["cat"] is c)) else "قريباً"}</span></a>' for c in cats)
     qs = json.loads((SITE / "mizaj/questions.json").read_text(encoding="utf-8"))
     hum = "".join(f'<div class="humor" style="background:{h["color"]}"><b>{h["name"]}</b><span>{h["qual"]}</span></div>' for h in qs["humors"].values())
-    nq = ar(len(qs["questions"]))
     body = f"""<section class="hero"><div class="wrap"><div>
 <span class="kicker">{CFG['tagline']}</span>
 <h1>الطب العربي القديم<br><em>من كتبه الأصول</em></h1>
 <p class="lead">{CFG['description']}</p>
-<div class="actions"><a class="btn gold" href="#latest">تصفّح البحوث</a><a class="btn ghost" href="/mizaj/">اعرف مزاجك</a></div>
+<div class="actions"><a class="btn gold" href="#latest">تصفّح البحوث</a><a class="btn ghost" href="/mizaj/mizan/">اعرف مزاجك</a></div>
 <p class="hero-quote">«العمر قصير، والصناعة طويلة، والوقت ضيق، والتجربة خطر، والقضاء عسر.»<br><small>أبقراط، الفصول</small></p>
 </div><div class="medal">{medal()}</div></div></section>
 <section class="pillars"><div class="wrap">
@@ -333,10 +332,10 @@ def build_home(research, cats):
 <section class="section" id="latest"><div class="wrap"><div class="sec-h"><div><span class="kicker">الجديد</span><h2>أحدث البحوث</h2></div>
 <form class="search" role="search" onsubmit="return false">{I_SEARCH}<input id="q" type="search" placeholder="ابحث في البحوث…" aria-label="ابحث في البحوث"></form></div>
 {entries(research)}</div></section>
-<section class="section"><div class="wrap mz-band"><div><span class="kicker">اختبار المزاج</span><h2>دموي أم صفراوي أم بلغمي أم سوداوي؟</h2>
-<p>لكل إنسان مزاج غالب تميل إليه طبيعته. أجب عن أسئلة قصيرة، تعرف مزاجك الغالب ونسبة كل مزاج فيك.</p>
-<ul class="checks"><li>{nq} سؤالاً قصيراً</li><li>نتيجة فورية بنسبة كل مزاج</li><li>مبني على كلام الأطباء المتقدمين</li></ul>
-<a class="btn" href="/mizaj/">ابدأ الاختبار</a></div><div class="humors">{hum}</div></div></section>
+<section class="section"><div class="wrap mz-band"><div><span class="kicker">مرآة المزاج</span><h2>دموي أم صفراوي أم بلغمي أم سوداوي؟</h2>
+<p>لكل إنسان طبع جُبل عليه. أجب عن أسئلة قليلة في الحرارة والبرودة والرطوبة واليبوسة، يظهر لك موضعك بين الأمزجة الأربعة.</p>
+<ul class="checks"><li>أسئلة قليلة تزيد عند التعارض</li><li>موضعك على محورَي الحرارة والرطوبة</li><li>مبني على كلام الأطباء المتقدمين</li></ul>
+<a class="btn" href="/mizaj/mizan/">ابدأ</a></div><div class="humors">{hum}</div></div></section>
 <script>(function(){{var n=function(s){{return s.replace(/[\\u064B-\\u0652\\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}},q=document.getElementById('q');
 q&&q.addEventListener('input',function(){{var v=n(q.value.trim());document.querySelectorAll('.entry').forEach(function(e){{e.classList.toggle('hidden',!!v&&n(e.dataset.q).indexOf(v)<0)}})}})}})();</script>"""
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": CFG["name"], "url": DOMAIN + "/", "inLanguage": "ar", "description": CFG["description"]},
@@ -352,30 +351,11 @@ def build_categories(research, cats):
 
 
 def build_mizaj():
-    qs = json.loads((SITE / "mizaj/questions.json").read_text(encoding="utf-8"))
-    wa = (CFG.get("whatsapp") or "").strip()
-    data = {"humors": qs["humors"], "basics": qs["basics"], "questions": qs["questions"], "whatsapp": wa, "waMsg": CFG.get("whatsapp_message") or ""}
-    ask = (f'<div class="ask"><h3>عندك سؤال عن نتيجتك؟</h3><p>راسلنا على واتساب، وأرسل لنا نتيجتك.</p>'
-           f'<a class="btn wa" id="mz-wa" href="https://wa.me/{wa}" target="_blank" rel="noopener">تواصل عبر واتساب</a></div>') if wa else ""
-    n = len(qs["questions"])
-    body = page_hero("اختبار المزاج", f"هل مزاجك دموي أم صفراوي أم بلغمي أم سوداوي؟ أجب عن {ar(n)} سؤالاً قصيراً، وتظهر لك نسبة كل مزاج فيك.") + f"""<div class="wrap page"><div class="mz mz-card" id="mz-app">
-<section id="mz-intro" class="step"><h2 tabindex="-1">قبل أن نبدأ</h2><form id="mz-basics">
-<fieldset class="field"><legend>الجنس</legend><div class="opts row" id="mz-sex"></div></fieldset>
-<div class="field"><label for="mz-age">العمر</label><input id="mz-age" type="number" min="1" max="120" inputmode="numeric" placeholder="بالسنوات"></div>
-<fieldset class="field"><legend>جوّ المدينة التي تسكنها</legend><div class="opts row" id="mz-land"></div></fieldset>
-<button class="btn" id="mz-start" type="submit" disabled>ابدأ</button></form></section>
-<section id="mz-q" class="step hidden"><div class="qtop"><span id="mz-qnum"></span><button id="mz-prev" type="button">→ السابق</button></div>
-<div class="progress"><i id="mz-bar"></i></div><h2 id="mz-qt" tabindex="-1"></h2><div class="opts" id="mz-opts" role="radiogroup" aria-labelledby="mz-qt"></div></section>
-<section id="mz-result" class="step hidden"><h2 tabindex="-1" class="muted" style="font-size:20px;margin:0">مزاجك الغالب</h2>
-<p class="res-name" id="mz-name"></p><p class="res-qual" id="mz-qual"></p><p id="mz-text"></p>
-<div class="bars" id="mz-bars"></div>{ask}
-<div class="actions"><button class="btn line" id="mz-share" type="button">شارك النتيجة</button><button class="btn line" id="mz-again" type="button">أعد الاختبار</button></div></section>
-</div></div>
-<script>window.MZ={json.dumps(data, ensure_ascii=False)};</script><script src="/static/mizaj.js?v={TODAY}" defer></script>"""
-    ld = [{"@context": "https://schema.org", "@type": "Quiz", "name": "اختبار المزاج", "inLanguage": "ar", "url": DOMAIN + "/mizaj/",
-           "about": ["المزاج", "الأخلاط الأربعة", "طب الأخلاط"], "publisher": org()}, crumbs_ld([("الرئيسية", "/"), ("اختبار المزاج", "/mizaj/")])]
-    write("mizaj/index.html", page("اختبار المزاج: دموي أم صفراوي أم بلغمي أم سوداوي؟",
-          "اختبار قصير يكشف مزاجك الغالب ونسبة الدموي والصفراوي والبلغمي والسوداوي فيك، على طريقة الطب العربي القديم.", "/mizaj/", body, "/mizaj/", jsonld=ld))
+    # «اختبار المزاج» القديم رُفع؛ رابطه /mizaj/ يحيل إلى «مرآة المزاج» لئلا ينقطع على من حفظه
+    to = "/mizaj/mizan/"
+    write("mizaj/index.html", f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مرآة المزاج</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{DOMAIN}{to}"><meta http-equiv="refresh" content="0; url={to}">
+<script>location.replace("{to}"+location.search+location.hash)</script></head><body><p><a href="{to}">مرآة المزاج</a></p></body></html>''')
 
 
 def build_mukhtasar():
@@ -429,7 +409,7 @@ def main():
     if len(slugs) != len(set(slugs)):
         raise SystemExit("رابطان متشابهان لبحثين: " + ", ".join(s for s in slugs if slugs.count(s) > 1))
     last = max([m["date"] for m in research], default=TODAY)
-    urls = [("/", last), ("/mizaj/", TODAY), ("/about/", TODAY)] + [(f"/category/{c['slug']}/", last) for c in cats]
+    urls = [("/", last), ("/about/", TODAY)] + [(f"/category/{c['slug']}/", last) for c in cats]
     build_home(research, cats)
     build_categories(research, cats)
     build_mizaj()
