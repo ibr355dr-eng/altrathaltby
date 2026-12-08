@@ -397,10 +397,12 @@ document.getElementById('go').addEventListener('click',()=>{
     }
   }
   if(!useAllowed())return;
-  LAST=null;draw();if(LAST)sendSheet();document.getElementById('out').scrollIntoView({behavior:'smooth'});
+  LAST=null;draw();if(LAST){const sg=useSig(),sent=sentGet();if(!sent.includes(sg)){sent.push(sg);try{localStorage.setItem('mizan_sent',JSON.stringify(sent.slice(-20)))}catch(e){}SENT_SIG=sg;sendSheet()}else setSaveNote('حُفظت نتيجتك. شكراً لك.')}document.getElementById('out').scrollIntoView({behavior:'smooth'});
 });
 // حدّ الاستعمال: مرتان لكل متصفح (يُعدّ في المتصفح نفسه). الإجابة نفسها إن أُعيدت لا تُعدّ مرة ثانية
 const USE_MAX=2, USE_KEY='mizan_uses';
+let SENT_SIG='';  // لا تُحفظ النتيجة نفسها في الجدول مرة ثانية، ولو بعد إعادة فتح الصفحة
+function sentGet(){try{const a=JSON.parse(localStorage.getItem('mizan_sent')||'[]');return Array.isArray(a)?a:[]}catch(e){return SENT_SIG?[SENT_SIG]:[]}}
 function usesGet(){try{const a=JSON.parse(localStorage.getItem(USE_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
 function useSig(){const v=['pname','age','hgt','wgt','lawn'].map(id=>(document.getElementById(id)||{}).value||'');const sx=document.querySelector('input[name="sex"]:checked');return JSON.stringify([ANS,v,sx?sx.value:''])}
 function limitShow(){
