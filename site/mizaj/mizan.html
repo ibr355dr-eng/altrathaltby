@@ -6,77 +6,94 @@
 <title>مرآة المزاج | التراث الطبي</title>
 <meta name="description" content="أسئلة قليلة عن طبعك الذي جُبلت عليه في الحرارة والبرودة والرطوبة واليبوسة، يظهر لك بها موضعك بين الأمزجة الأربعة: الدموي والصفراوي والبلغمي والسوداوي.">
 <link rel="canonical" href="https://altrathaltby.com/mizaj/mizan/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
 <style>
-:root{--skin:#e3c3a8;--vein:#2f6f8f;--hair:#1c1310;--paper:#F5F1EA;--surface:#FCFAF6;--surface-2:#ECE5DA;--line:#D9CFC1;--ink:#24201B;--muted:#6A6055;--accent:#5B4A2E;--hot:#9A3B1E;--cold:#3E5F75;--moist:#2E6B5A;--dry:#8A6A2A;--gold:#8A6510}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--skin:#c9a58a;--vein:#1f5f80;--hair:#120b08;--paper:#17150F;--surface:#201D17;--surface-2:#2B271F;--line:#3E382D;--ink:#EEE7DC;--muted:#AFA493;--accent:#D8C49C;--hot:#E8856A;--cold:#9CC1DA;--moist:#7CC4AE;--dry:#E0C27A;--gold:#E0B95A}}
+/* على ترتيب الموجز: الجبلية، ثم العارضة، ثم المادية. ألوان المرآة المنشورة نفسها */
+:root{--skin:#e3c3a8;--vein:#2f6f8f;--paper:#F5F1EA;--surface:#FCFAF6;--surface-2:#ECE5DA;--line:#D9CFC1;--ink:#24201B;--muted:#6A6055;--accent:#5B4A2E;--hot:#9A3B1E;--cold:#3E5F75;--moist:#2E6B5A;--dry:#8A6A2A;--gold:#8A6510;--tq:#6b4f8a;--wm:rgba(60,50,30,.05)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--skin:#c9a58a;--vein:#1f5f80;--paper:#17150F;--surface:#201D17;--surface-2:#2B271F;--line:#3E382D;--ink:#EEE7DC;--muted:#AFA493;--accent:#D8C49C;--hot:#E8856A;--cold:#9CC1DA;--moist:#7CC4AE;--dry:#E0C27A;--gold:#E0B95A;--tq:#c4a8ef;--wm:rgba(255,240,210,.035);color-scheme:dark}}
+:root[data-theme="dark"]{--skin:#c9a58a;--vein:#1f5f80;--paper:#17150F;--surface:#201D17;--surface-2:#2B271F;--line:#3E382D;--ink:#EEE7DC;--muted:#AFA493;--accent:#D8C49C;--hot:#E8856A;--cold:#9CC1DA;--moist:#7CC4AE;--dry:#E0C27A;--gold:#E0B95A;--tq:#c4a8ef;--wm:rgba(255,240,210,.035);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri",serif;font-size:17px;line-height:1.9}
-.wrap{max-width:52rem;margin:0 auto;padding:0 16px 80px}
-h1{font-family:"Amiri",serif;color:var(--accent);font-size:2.2rem;margin:28px 0 4px}
-h2{font-family:"Amiri",serif;font-size:1.45rem;color:var(--accent);margin:34px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:17px;line-height:1.9;direction:rtl;padding-block:0 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::after{content:"التراث الطبي";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Amiri",serif;font-size:min(22vw,180px);color:var(--wm);transform:rotate(-24deg);pointer-events:none;z-index:40;white-space:nowrap}
+.wrap{max-width:52rem;margin:0 auto;position:relative}
+h1{font-family:"Amiri",serif;color:var(--accent);font-size:2.2rem;margin:28px 0 4px;text-wrap:balance}
+h2{font-family:"Amiri",serif;font-size:1.45rem;color:var(--accent);margin:34px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px;text-wrap:balance}
+h3{font-family:"Amiri",serif;font-size:1.2rem;margin:20px 0 4px}
+h3.h{color:var(--hot)} h3.m{color:var(--moist)} h3.x{color:var(--tq)}
 .lede,.note{color:var(--muted)}
 .note{font-size:.92rem}
-fieldset{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:12px 0;padding:12px 16px}
+.trial{margin:14px 0;padding:10px 16px;border:1px dashed var(--gold);border-radius:10px;background:var(--surface);color:var(--gold);font-weight:600}
+.steps{display:grid;gap:6px;margin:12px 0;padding:0;list-style:none}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 14px}
+.steps b{font-family:"Amiri",serif;color:var(--accent)}
+fieldset{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:12px 0;padding:12px 16px;min-width:0}
 legend{font-family:"Amiri",serif;font-size:1.15rem;padding:0 6px}
 legend .no{color:var(--muted);font-size:.85rem;margin-inline-end:6px}
-.tag{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted);margin-inline-start:6px}
-.tag.h{color:var(--hot);border-color:var(--hot)}
-.tag.m{color:var(--moist);border-color:var(--moist)}
+.tag{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted);margin-inline-start:6px;font-family:"Noto Naskh Arabic",serif}
+.tag.h{color:var(--hot);border-color:var(--hot)} .tag.m{color:var(--moist);border-color:var(--moist)} .tag.x{color:var(--tq);border-color:var(--tq)}
 .opts{display:grid;gap:4px}
 .opts label{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:8px;cursor:pointer}
 .opts label:hover{background:var(--surface-2)}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:560px){.cols{grid-template-columns:1fr}}
 .src{font-size:.85rem;color:var(--muted);margin-top:6px}
+.src summary{cursor:pointer}
 .quote{font-family:Amiri,serif;font-size:1.05rem;color:var(--ink);margin:4px 0}
 .warn{font-size:.85rem;color:var(--gold);margin-top:4px;border-inline-start:3px solid var(--gold);padding-inline-start:8px}
+.tahqiq{font-size:.82rem;color:var(--tq);margin-top:4px}
+.tf{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--surface-2)}
+.tf p{margin:0 0 4px;font-weight:600;font-size:.95rem}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}
 button{font:inherit;font-weight:600;border-radius:999px;padding:6px 18px;border:1px solid var(--accent);background:var(--accent);color:var(--paper);cursor:pointer}
 button.ghost{background:transparent;color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #chart{width:100%;max-width:520px;display:block;margin:10px auto}
 .legendrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.92rem;color:var(--muted)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px;vertical-align:middle}
 .res{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:12px}
 .res b{color:var(--accent)}
-.res ol li{margin-bottom:8px}
+.res h4{font-family:Amiri,serif;font-size:1.15rem;margin:16px 0 4px;color:var(--accent)}
+.res ol,.res ul{padding-inline-start:20px;margin:4px 0}
+.res li{margin-bottom:6px}
 .meas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
 .meas label{display:grid;gap:4px;font-weight:600;font-size:.95rem}
-.meas input,select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+.meas input,select,.meas1 input{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+.meas1{display:grid;gap:4px;font-weight:600;margin:8px 0;max-width:22rem}
+@media (max-width:480px){.meas{grid-template-columns:1fr 1fr}}
 .row2{grid-template-columns:repeat(2,max-content);display:grid;gap:4px 18px}
 .calc{margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--surface-2);font-weight:600}
 .calc:empty,#ageNote:empty{display:none}
-.wa{display:inline-block;font-weight:600;border-radius:999px;padding:8px 20px;background:#1f7a4d;color:#fff;text-decoration:none}
-.wa:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.notice{margin:16px 0;padding:12px 16px;border:1px solid var(--gold);border-inline-start:4px solid var(--gold);border-radius:10px;background:var(--surface)}
-.meas1{display:grid;gap:4px;font-weight:600;margin:8px 0}
-.meas1 input{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);max-width:22rem}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-#ownerTable{border-collapse:collapse;width:100%;font-size:.9rem;min-width:36rem}
-#ownerTable th,#ownerTable td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-#ownerTable th{color:var(--muted);font-weight:600}
-@media (max-width:480px){.meas{grid-template-columns:1fr 1fr}}
-.statebox{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
-.statebox summary{cursor:pointer;color:var(--accent);font-weight:600}
 .qgrid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:start}
-.arm{position:sticky;top:12px;margin:12px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.qgrid>*{min-width:0}
+.arm{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);margin:12px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .arm svg{width:100%;height:auto;max-height:300px;display:block;margin:0 auto}
 .arm figcaption{font-size:.88rem;color:var(--muted);line-height:1.6;margin-top:6px}
 #armBody,#vs path,#dryTex,#sheen{transition:all .35s ease}
 @media (max-width:720px){.qgrid{grid-template-columns:minmax(0,1fr)}.arm{position:static;order:-1}.arm svg{max-height:200px}}
-@media (prefers-reduced-motion:reduce){#armBody,#vs path,#dryTex,#sheen{transition:none}}
+@media (prefers-reduced-motion:reduce){#armBody,#vs path,#dryTex,#sheen{transition:none}html{scroll-behavior:auto}}
 .eyebrow{font-size:.85rem;color:var(--muted)}
+.drop{color:var(--muted)} .drop b{color:var(--ink)}
+.totop{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:35;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.35rem;cursor:pointer;padding:0}
+.totop[hidden]{display:none}
+.notice{margin:16px 0;padding:12px 16px;border:1px solid var(--gold);border-inline-start:4px solid var(--gold);border-radius:10px;background:var(--surface)}
 body.limited .wrap>*:not(h1):not(#limitMsg):not(.note:first-child){display:none!important}
 #limitMsg{margin:18px 0}
 </style>
 </head>
 <body>
+
 <div class="wrap">
 <p class="note"><a href="/">التراث الطبي</a></p>
 <h1>مرآة المزاج</h1>
-<p class="lede">أسئلة قليلة عن طبعك الذي جُبلت عليه: أولها في الحرارة والبرودة لأنهما الكيفيتان الفاعلتان، وبهما يُقسم المزاج أولاً، ومنها العروق ويؤيدها الشعر. ثم أسئلة في الرطوبة واليبوسة، ومنها البدن يُحكم فيه مع العروق، وهما المنفعلتان، يفصلان بين الخلطين في الجهة التي حُسمت. فإن تعارضت أجوبتك زادتك المرآة أسئلة قليلة.</p>
-<p class="note">أجب بما هو عادتك منذ الصغر أو في شبابك، لا بما يعرض لك في مرض. ومن أجاب بـ«لا أعرف» لا يُحسب.</p>
-
+<p class="lede">مرتّبة على ترتيب «الموجز» في علامات الأمزجة: علامات الطبع أولاً، ثم ما يدل على أن في حالك عارضاً، ثم علامات الخلط الزائد لمن ظهر فيه عارض أو تعارضت أجوبته.</p>
+<ul class="steps">
+ <li><b>أولاً: علامات الطبع.</b> قال في الموجز بعد الأجناس العشرة: «فهذه علامات الأمزجة الجبلية»، وهي عند الكازروني في المغني (ص١١٥) «الأصلية الحاصلة من أول الكون». ويُبدأ بالحرارة والبرودة لأنهما الفاعلتان.</li>
+ <li><b>ثانياً: هل في حالك عارض؟</b> «وأما الأمزجة العارضة: فأن تكون هذه العلامات عارضة، وتكون تلك الأمزجة ضارة». فالعلامة التي حدثت بعد أن لم تكن وتؤذيك لا تُحسب لطبعك.</li>
+ <li><b>ثالثاً: علامات الخلط.</b> «وإن كان المزاج مادياً»، أي مع زيادة خلط. تظهر أسئلته لمن تعارضت أجوبته أو ظهر فيه عارض.</li>
+</ul>
 <div class="notice"><b>تنبيه قبل البدء:</b> عند ظهور النتيجة تُحفظ أجوبتك ونتيجتك ومعطياتك (الاسم إن كتبتَه، والجنس والعمر والطول والوزن واللون)، ولا يطّلع عليها إلا القائم على الموقع، لخدمة البحث في الأمزجة. وضغطك زر «اعرض موضعي» موافقة على ذلك.</div>
-<section class="basics">
+
 <h2>عنك</h2>
 <fieldset><legend>الاسم (اختياري)</legend>
   <label class="meas1"><input id="pname" autocomplete="off" maxlength="60" placeholder="يمكنك تركه فارغاً"></label>
@@ -86,35 +103,46 @@ body.limited .wrap>*:not(h1):not(#limitMsg):not(.note:first-child){display:none!
   <div class="meas">
     <label>العمر (سنة)<input id="age" inputmode="numeric" autocomplete="off" placeholder="٣٠"></label>
     <label>الطول (سم)<input id="hgt" inputmode="decimal" autocomplete="off" placeholder="١٧٠"></label>
-    <label>الوزن (كغ)<input id="wgt" inputmode="decimal" autocomplete="off" placeholder="٧٠"></label>
+    <label>الوزن الآن (كغ)<input id="wgt" inputmode="decimal" autocomplete="off" placeholder="٧٠"></label>
   </div>
-  <p class="note">اكتب وزنك المعتاد في صحتك وشبابك، لا ما طرأ عليه بمرض أو ترك رياضة.</p>
   <p class="note" id="ageNote"></p>
   <p class="calc" id="bmiNote"></p>
+  <div id="fatBox" hidden>
+    <div class="tf"><p id="f1q">هل كان بدنك هكذا في شبابك، في نحو العشرين؟</p>
+      <div class="opts" id="f1o"></div>
+      <label class="meas1" id="ywL" hidden>وزنك في نحو العشرين إن عرفته (كغ)<input id="yw" inputmode="decimal" autocomplete="off" placeholder="٦٥"></label>
+    </div>
+    <div class="tf" id="f2box"><p>إذا تأخّر طعامك أو صمت، أتضعف سريعاً؟</p>
+      <div class="opts"><label><input type="radio" name="f2" value="weak"> نعم، أضعف سريعاً</label><label><input type="radio" name="f2" value="patient"> لا، أصبر على الجوع</label><label><input type="radio" name="f2" value="na"> <span class="note">لا أعرف</span></label></div>
+      <details class="src"><summary>النص</summary><p class="quote">القانون ج١ ص١٥٩: «فإن كان مع ذلك ضيق من العروق وقلة من الدم، وكان صاحبه يضعف على الجوع… دلّ على أن هذا المزاج جبلي طبيعي، وإن لم تكن هذه العلامات الأخرى دلّ على أنه مزاج مكتسب». والمائة ص١٣٤: الطبيعي «يعسر على صاحبه الصبر على الإمساك عن الطعام بالصوم»، والمكتسب «يسهل على صاحبه احتمال الجوع».</p></details>
+    </div>
+  </div>
 </fieldset>
 <fieldset><legend>لون بشرتك بالقياس إلى أهل بلدك</legend>
   <select id="lawn"><option value="">اختر</option></select>
-  <p class="note">لا يدخل اللون في الحساب، لأنه يختلف باختلاف البلاد والأقوام، وإنما يُعرض بعد النتيجة للتصديق.</p>
+  <p class="note">لا يدخل اللون في الحساب، لأنه يتغيّر بالبلد والشمس والخلط، وإنما يُعرض بعد النتيجة للتصديق.</p>
 </fieldset>
-</section>
-<h2>الأسئلة</h2>
-<div class="qgrid"><form id="f" novalidate></form>
-<figure class="arm" aria-live="polite"><svg viewBox="0 0 300 290" role="img" aria-label="رسم ساعد يتغير بدنه وعروقه وشعره وجلده بحسب أجوبتك">
+
+<h2>أولاً: علامات الطبع</h2>
+<p class="note">أجب بما هو عادتك منذ الصغر أو في شبابك. وفي الأخلاق صف طبعك الأول، لا ما روّضتَ عليه نفسك، فالدالّ على المزاج «حلم لا بالتخلّق والرياضة». ومن أجاب بـ«لا أعرف» لا يُحسب.</p>
+<div class="qgrid"><div><form id="f" novalidate></form><div id="moreNote"></div><form id="more" novalidate></form></div>
+<figure class="arm" aria-live="polite"><svg viewBox="0 0 300 290" role="img" aria-label="رسم ساعد يتغيّر بدنه وعروقه وجلده بحسب أجوبتك">
 <defs><pattern id="cracks" width="22" height="18" patternUnits="userSpaceOnUse"><path d="M0 9h9l4-5 9 0M9 9l3 7" fill="none" stroke="#5a3d2a" stroke-width=".8" opacity=".55"/></pattern>
 <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <clipPath id="armClip"><path id="armClipP"/></clipPath></defs>
 <path id="armBody" style="fill:var(--skin)"/>
 <g clip-path="url(#armClip)"><rect id="dryTex" width="300" height="290" fill="url(#cracks)" opacity="0"/><rect id="sheen" width="300" height="290" fill="url(#gl)" opacity="0"/></g>
 <g id="vs" fill="none" stroke-linecap="round" style="stroke:var(--vein)"><path d="M112 280C118 215 135 165 130 110S120 50 118 8"/><path d="M185 280C180 220 160 185 168 120S182 55 184 8"/><path d="M128 170C145 158 155 145 167 130"/></g>
-<g id="hair" fill="none" stroke-linecap="round"></g></svg>
-<figcaption id="armCap"></figcaption></figure></div>
-<div id="moreNote"></div>
-<form id="more" novalidate></form>
+</svg><figcaption id="armCap"></figcaption></figure></div>
 
-<details class="statebox"><summary>اختياري: حالك الآن (سؤالان)</summary>
-<p class="note">يدلان على خروج المزاج عن أصله الآن، فلا يدخلان نقطة الطبع.</p>
+<h2>ثانياً: هل في حالك عارض؟</h2>
+<p class="note">يدل على خروج المزاج عن أصله الآن، فلا يدخل نقطة الطبع. والأصل فيه قول القانون (ج١ ص١٦٣) في الحار العارض: «تأذٍّ بما يتناوله من المسخنات، وتشفٍّ بالمبردات، ورداءة حال في الصيف»، وفي البارد: «ورداءة حال في الشتاء».</p>
 <form id="fs" novalidate></form>
-</details>
+<div id="matBox" hidden>
+<h3 class="x">ثالثاً: علامات الخلط الزائد</h3>
+<p class="note" id="matWhy"></p>
+<form id="fm" novalidate></form>
+</div>
 
 <div class="bar">
   <button type="button" id="go">اعرض موضعي</button>
@@ -144,267 +172,348 @@ body.limited .wrap>*:not(h1):not(#limitMsg):not(.note:first-child){display:none!
   <span>الدائرة الوسطى: المعتدل</span>
 </div>
 <div id="out"></div>
-
 </div>
+<button type="button" class="totop" id="totop" aria-label="إلى أعلى الصفحة" hidden>↑</button>
 
 <script>
+const G={akh:'خُلق',nsh:'نشوء',azm:'عظام',lms:'لمس وبدن',rtb:'بدن',x:''};
 const AX=[
- {id:'h1',ax:'h',w:3,q:'إذا لمس يدك شخص معتدل، فماذا يقول عادةً؟',
+ {id:'h7',ax:'h',g:'akh',w:4,q:'حين تغضب، ما حدّته؟ (لا سرعته ولا مدّته)',
+  o:[['شديد حادّ جداً',2],['شديد',1],['متوسط',0],['خفيف',-1],['خفيف ليّن جداً',-2]],
+  src:'الموجز: «فقوّتها وسرعتها وكثرتها للحرارة، وتبلّدها للبرودة»؛ والمختارات ج١ ص١٥١: «وشدة الغضب والحدة» من علامات الحرارة.'},
+ {id:'k1',ax:'h',g:'akh',w:4,q:'إذا لقيتَ أمراً مخوفاً أو صعباً؟',
+  o:[['أُقدم عليه ولا أتهيّبه',2],['أُقدم بعد تردّد',1],['بين ذلك',0],['أتهيّبه',-1],['أتهيّبه وأُحجم عنه',-2]],
+  src:'الموجز: «والجبن دليل البرد وضعف القلب؛ والقحة والطيش والجرأة والحدة… للحرارة»؛ والقانون ج١ ص١٦٢: «والإقدام والوقاحة… يدل على الحرارة، وأضدادها على البرودة».'},
+ {id:'n1',ax:'h',g:'nsh',w:3,q:'في صغرك: نموّك، ونبات أسنانك وشعرك، بالقياس إلى إخوتك وأقرانك؟',
+  o:[['أسرع منهم',2],['مثلهم',0],['أبطأ منهم',-2]],warn:'اسأل والديك إن لم تعرف.',
+  src:'القانون ج١ ص١٦٢: «وكذلك إذا أسرعت فإنها تدل على الحرارة، مثل سرعة النشو وسرعة نبات الشعر وسرعة نبات الأسنان»؛ والمغني ص١١٤: «أما في الأفعال الطبيعية فكسرعة النمو ونبات الشعر والأسنان».'},
+ {id:'b1',ax:'h',g:'azm',w:3,q:'أحِط رسغك بإبهام يدك الأخرى ووسطاها؟',
+  o:[['لا يلتقيان: الرسغ غليظ',2],['يلتقيان بالكاد',0],['يتراكبان: الرسغ دقيق',-2]],
+  tahqiq:'[تحقيق التراث الطبي] العلامة من النص، وطريقة قياسها بالإصبعين من عملنا.',
+  src:'القانون ج١ ص١٦١: «فإن المزاج الحار يتبعه سعة الصدر وعظم الأطراف وتمامها في قدورها من غير ضيق وقصر»؛ والمنصوري ص٩١: «ولطافة الكفين والقدمين تدل على ضعف البنية وقلة الحرارة الغريزية».'},
+ {id:'h1',ax:'h',g:'lms',w:2,chg:1,q:'إذا لمس يدك شخص معتدل، فماذا يقول عادةً؟',
   o:[['حارّ الملمس جداً',2],['أحرّ من المعتدل',1],['معتدل',0],['أبرد من المعتدل',-1],['بارد الملمس جداً',-2]],
-  src:'المختارات ج١ ص١٥٠: «فإن الملمس الحار يدل على حرارة المزاج والبارد على برودته»، مع شرط أن يكون اللامس معتدلاً.'},
- {id:'h2',ax:'h',w:3,q:'عروق ظاهر كفّك وساعدك إذا جسستها: واسعة أم ضيقة؟',
-  o:[['واسعة',2],['وسط',0],['ضيقة',-2]],
-  src:'مجموعة رسائل ابن رشد ص١١٤–١١٥ عن أبقراط: «إن من كانت عروقه واسعة فهو في طبيعته حار المزاج، ومن كانت عروقه ضيقة فهو في طبيعته بارد المزاج. فإن من شأن الحرارة أن توسع»؛ والمنصوري ص٨٢: «وسعة تجاويف الأعضاء ومجاريها ومباعثها يدل على حرارة المزاج، ودقتها وضيقها على برودته».',
-  warn:'الوسط يُحكم فيه بشعر البدن في السؤال التالي.'},
- {id:'hr',ax:'x',w:0,q:'شعر بدنك (الساعد والساق والصدر)؟',
-  o:[['كثيف',2],['وسط',0],['قليل',-1],['لا يوجد',-2]],
-  src:'',
-  warn:'يُقرأ مع العروق: إن وافقها أكّدها، وإن خالفها أضعفها. والمرأة تقيس نفسها بقريناتها من النساء.'},
- {id:'h3',ax:'h',w:3,q:'صدرك بالقياس إلى أقرانك من جنسك؟',
-  o:[['صدر واسع',2],['واسع قليلاً',1],['متوسط',0],['ضيّق قليلاً',-1],['صدر ضيق',-2]],
-  src:'القانون ك١ ف٣ ص١٥٨: «فإن المزاج الحار يتبعه سعة الصدر وعظم الأطراف وتمامها في قدورها من غير ضيق».'},
- {id:'h4',ax:'h',w:3,q:'حين يزيد وزنك، إلى أين يذهب أكثره؟',
-  o:[['إلى لحم مكتنز وعضل كله',2],['أكثره إلى اللحم',1],['إلى الاثنين بالسواء',0],['أكثره إلى الشحم',-1],['إلى شحم رخو كله',-2]],
-  src:'القانون ك١ ف٣ ص١٥٦: «قلة السمين والشحم تدل على الحرارة… والسمين والشحم فيدلان على البرودة ويكون هناك ترهّل».'},
- {id:'h6',ax:'h',w:2,q:'نشاطك ومبادرتك إلى الحركة والعمل؟',
-  o:[['نشيط جداً',2],['نشيط',1],['متوسط',0],['كسول',-1],['كسول متثاقل جداً',-2]],
-  src:'القانون ك١ ف٣ ص١٦٠: «والنشاط ورجولية الأخلاق وقلة الكسل… يدل على الحرارة وأضدادها على البرودة».'},
- {id:'h7',ax:'h',w:3,q:'حين تغضب، ما حدّته؟ (لا سرعته ولا مدته)',
-  o:[['شديد حادّ جداً',2],['شديد',1],['متوسط',0],['خفيف',-1],['خفيف لين جداً',-2]],
-  src:'المختارات ج١ ص١٥١: «وكذلك عظم التنفس وسرعته وشدة الغضب والحدة» من علامات الحرارة.'},
- {id:'h8',ax:'h',w:3,q:'غضبي يكون عند؟',
+  src:'القانون ج١ ص١٥٨: «وإن انفعل عنه اللامس الصحيح المزاج فبرد أو سخن… وليس هناك سبب من هواء أو استحمام بماء… فهو غير معتدل المزاج».'},
+ {id:'h8',ax:'h',g:'akh',w:3,q:'غضبي يكون عند؟',
   o:[['أدنى سبب',2],['سبب صغير',1],['السبب المعتاد',0],['لا أغضب إلا لسبب كبير',-1],['لا أغضب إلا لأمر عظيم',-2]],
   src:'الأدوية القلبية ص٣٣: «فيكون أسرع هيجاناً… لأن الروح المتولدة عن ذلك الدم أشد حرارة»؛ ولقط المنافع ص٢٠٨: «دلائل القلب البارد اليابس: بطء الغضب وقوة الحقد».'},
- {id:'m1',ax:'m',w:3,q:'عضلك حين تضغط عليه؟',
-  o:[['لين رخو جداً',2],['لين',1],['متوسط',0],['صلب',-1],['صلب مكتنز جداً',-2]],
+ {id:'k2',ax:'h',g:'akh',w:3,q:'في مجالس الناس؟',
+  o:[['كثير الكلام سريعه متّصله',2],['أتكلم كثيراً',1],['وسط',0],['قليل الكلام',-1],['كثير الحياء والصمت والوقار',-2]],
+  src:'الموجز: «وكثرة الكلام وسرعته واتصاله: للحرارة، وكثرة الحياء والوقار: للبرودة».'},
+ {id:'h6',ax:'h',g:'akh',w:2,chg:1,q:'نشاطك ومبادرتك إلى الحركة والعمل؟',
+  o:[['نشيط جداً',2],['نشيط',1],['متوسط',0],['كسول',-1],['كسول متثاقل جداً',-2]],
+  src:'القانون ج١ ص١٦٢: «والنشاط ورجولية الأخلاق وقلة الكسل… يدل على الحرارة وأضدادها على البرودة».'},
+ {id:'h4',ax:'h',g:'lms',w:2,q:'حين يزيد وزنك، إلى أين يذهب أكثره؟',
+  o:[['إلى لحم مكتنز وعضل كله',2],['أكثره إلى اللحم',1],['إلى الاثنين بالسواء',0],['أكثره إلى الشحم',-1],['إلى شحم رخو كله',-2]],
+  src:'القانون ج١ ص١٥٩: «وقلة السمين والشحم تدل على الحرارة… وأما السمين والشحم فيدلان على البرودة ويكون هناك ترهّل».'},
+ {id:'h2',ax:'h',g:'lms',w:2,na:'لا أتبيّنها',q:'عروق ظاهر كفّك وساعدك إذا جسستها؟',
+  o:[['واسعة',2],['وسط',0],['ضيقة',-2]],
+  src:'القانون ج١ ص١٦١: «فإن المزاج الحار يتبعه… سعة العروق وظهورها»؛ والمنصوري ص٨٢: «وسعة تجاويف الأعضاء ومجاريها… يدل على حرارة المزاج، ودقتها وضيقها على برودته».'},
+ {id:'m1',ax:'m',g:'rtb',w:3,q:'عضلك حين تضغط عليه؟',
+  o:[['ليّن رخو جداً',2],['ليّن',1],['متوسط',0],['صلب',-1],['صلب مكتنز جداً',-2]],
   src:'المختارات ج١ ص١٥٠: «واللين على رطوبته، والصلب على يبوسته».'},
- {id:'m2',ax:'m',w:3,q:'بدنك جملةً، في أعدل أحوالك؟',
+ {id:'m2',ax:'m',g:'rtb',w:3,q:'بدنك جملةً، في أعدل أحوالك؟',
   o:[['سمين',1],['وسط',0],['قضيف (نحيف)',-1]],
-  src:'المنصوري ص٨١: «الغلظ والعبل يدلان دائماً على مزاج أرطب، والرقة والنحافة على أيبس»؛ ويُحكم بالسمن والقضافة مع العروق: فالسمين الضيق العروق سمنه من الطبع، والقضيف الواسع العروق قضافته من الطبع.',
-  warn:'يُحسب من طولك ووزنك إن كتبتهما.'},
- {id:'m3',ax:'m',w:3,q:'مفاصل يديك وركبتيك، أهي بارزة ظاهرة أم مكسوّة خفية؟',
-  o:[['مكسوّة خفية جداً',2],['مكسوّة',1],['متوسطة',0],['بارزة',-1],['بارزة ظاهرة جداً',-2]],
-  src:'القانون ك١ ف٣ ص١٥٨: «والمزاج اليابس يتبعه قشف وظهور مفاصل».'},
- {id:'m4',ax:'m',w:3,q:'بعد أن يهدأ غضبك، كم يبقى أثره فيك؟',
-  o:[['يزول سريعاً جداً',2],['يزول سريعاً',1],['يبقى بعض الوقت',0],['يدوم',-1],['يدوم ويحقد',-2]],
-  coldOnly:true,
-  src:'لقط المنافع ص٢٠٨: «دلائل القلب البارد اليابس: بطء الغضب وقوة الحقد. ودلائل البارد الرطب: الكسل والحيرة وعدم الحقد»؛ والأدوية القلبية ص٣٣: «وأما ثبات الغضب فلأنه كثيف».'},
- {id:'m5',ax:'m',w:3,q:'ما تحفظه وتتخيّله؟',
-  o:[['يذهب سريعاً جداً',2],['يذهب سريعاً',1],['متوسط',0],['يثبت',-1],['يثبت طويلاً جداً',-2]],
-  src:'القانون ك١ ف٣ ص١٦٠: «وثبات… المتخيّل والمحفوظ… يدل على اليبوسة».'},
- {id:'m7',ax:'m',w:2,q:'ملمس جلدك؟',multi:true,
+  src:'المنصوري ص٨١: «الغلظ والعبل يدلان دائماً على مزاج أرطب، والرقة والنحافة على أيبس».',warn:'يُحسب من طولك ووزنك إن كتبتهما.'},
+ {id:'m7',ax:'m',g:'rtb',w:2,chg:1,multi:1,q:'ملمس جلدك؟',
   o:[['يابس',-2],['ثخين',-1],['وسط',0],['ليّن',1],['رقيق',2]],
   src:'المنصوري ص٨٤: «علامات البدن اليابس: وهذا خشن نحيف»؛ والمختارات ج١ ص١٥٠: «واللين على رطوبته، والصلب على يبوسته».'},
- {id:'m6',ax:'m',w:2,q:'صبرك على التعب؟',
+ {id:'m4',ax:'m',g:'akh',w:3,coldOnly:1,q:'بعد أن يهدأ غضبك، كم يبقى أثره فيك؟',
+  o:[['يزول سريعاً جداً',2],['يزول سريعاً',1],['يبقى بعض الوقت',0],['يدوم',-1],['يدوم ويحقد',-2]],
+  src:'الموجز: «وثباتها لليبوسة، وسرعة زوالها للرطوبة»؛ ولقط المنافع ص٢٠٨: «دلائل القلب البارد اليابس: بطء الغضب وقوة الحقد. ودلائل البارد الرطب: الكسل والحيرة وعدم الحقد».'},
+ {id:'m5',ax:'m',g:'akh',w:3,q:'ما تحفظه وتتخيّله؟',
+  o:[['يذهب سريعاً جداً',2],['يذهب سريعاً',1],['متوسط',0],['يثبت',-1],['يثبت طويلاً جداً',-2]],
+  src:'القانون ج١ ص١٦٢: «وثبات الحرد والرضا والمتخيّل والمحفوظ… يدل على اليبوسة، وزوال الانفعالات بسرعة يدل على الرطوبة».'},
+ {id:'m6',ax:'m',g:'rtb',w:2,chg:1,q:'صبرك على التعب؟',
   o:[['أخور سريعاً جداً',2],['أخور سريعاً',1],['متوسط',0],['صبور',-1],['صبور جَلْد جداً',-2]],
-  src:'المنصوري ص٨٤: «علامات البدن الرطب… خوارة عن التعب والكدر»؛ و«علامات البدن اليابس: وهذا خشن نحيف، صلب، قوي، كثير الجلد، صبور على التعب».'}
+  src:'المنصوري ص٨٤: «علامات البدن الرطب… خوّارة عن التعب والكدر»؛ و«علامات البدن اليابس… كثير الجلد، صبور على التعب».'},
+ {id:'m3',ax:'m',g:'rtb',w:2,q:'مفاصل يديك وركبتيك، أهي بارزة ظاهرة أم مكسوّة خفية؟',
+  o:[['مكسوّة خفية جداً',2],['مكسوّة',1],['متوسطة',0],['بارزة',-1],['بارزة ظاهرة جداً',-2]],
+  src:'القانون ج١ ص١٦١: «والمزاج اليابس يتبعه قشف وظهور مفاصل».'}
 ];
+const CORE=['h7','k1','n1','b1','h1','m1','m2','m7'];
+const RES={h:['h8','k2','h6','h4','h2'],m:['m4','m5','m6','m3']};
+const MAXRES=2;
+const TF=[['old','منذ صغري'],['harm','حدث بعد ذلك، ويؤذيني'],['hab','حدث بعد ذلك، ولا يؤذيني']];
 const ST=[
- {id:'s1',ax:'h',q:'أيهما يؤذيك أكثر؟',o:[['الحرّ',1],['لا فرق',0],['البرد',-1]],src:'القانون ك١ ف٣ ص١٦٠: «وأما الأمزجة الغريبة العرضية: فالحار منها… تأذ بالحميات… وتشف بالمبردات». وهذا يدل على المزاج غير الطبيعي، لا الطبع.'},
- {id:'s2',ax:'m',q:'جسمك في حالك الراهنة؟',o:[['ترهّل وسيلان لعاب',1],['لا هذا ولا ذاك',0],['تقشّف وسهر ونحول',-1]],src:'القانون ك١ ف٣ ص١٦٠: «فأما دلائل الرطب الغير الطبيعي… ترهل وسيلان لعاب… وأما دلائل اليبس الغير الطبيعي فتقشف وسهر ونحول عارض».'}
+ {id:'s1',q:'أيهما يؤذيك الآن أكثر؟',o:[['الحرّ والمسخّنات',1],['لا فرق',0],['البرد والمبرّدات',-1]]},
+ {id:'s3',q:'في أي الفصلين يسوء حالك؟',o:[['الصيف',1],['لا فرق',0],['الشتاء',-1]]},
+ {id:'s2',q:'جسمك في حالك الراهنة؟',o:[['ترهّل وسيلان لعاب وكثرة نوم',1],['لا هذا ولا ذاك',0],['تقشّف وسهر ونحول',-1]],src:'القانون ج١ ص١٦٣: «وأما دلائل الرطب الغير الطبيعي… ترهّل وسيلان لعاب… وكثرة نوم… وأما دلائل اليبس الغير الطبيعي فتقشف وسهر ونحول عارض».'}
 ];
-const ANS={};
-function quotesOf(src){const m=String(src).match(/«[^»]*»/g);return m?m.join(' … '):''}
-function quotesHTML(src){const q=quotesOf(src);return q?`<details class="src"><summary>النص</summary><p class="quote">${esc(q)}</p></details>`:''}
+const HUM={s:'الصفراء',d:'الدم',b:'البلغم',k:'السوداء'};
+const QUAL={s:[1,-1],d:[1,1],b:[-1,1],k:[-1,-1]};
+const MD=[['وخز ونخس في البدن','s'],['ثقل في البدن مع تمدّد وانتفاخ','d'],['ثقل ونعاس زائدان','b'],['قحل ويبس في البدن','k'],
+ ['مرارة في الفم','s'],['حلاوة في الفم','d'],['كثرة الريق','b'],['سهر','k'],
+ ['عطش شديد','s'],['حمرة زائدة في الوجه والعين','d'],['قلة العطش','b'],['وسواس','k'],
+ ['يبس في المنخرين','s'],['نعاس مع تكدّر في الحواس','d'],['بطء الهضم مع جشاء حامض','b'],['كمودة في اللون','k'],
+ ['صفرة في العين أو الوجه','s'],['رعاف أو دم من اللثة','d'],['ترهّل ولين في البدن','b'],['شهوة للطعام لا تشبع','k']];
+const TQ=[['أكثرتُ الطعام والراحة','d'],['تعب وسهر في الحرّ، أو أغذية حارّة','s'],['أغذية باردة غليظة وقلة حركة','b'],['همّ وغمّ وسهر طويل','k']];
+/* الأجوبة التي توافق كيفية الخلط فتسقط من الطبع إذا ظهر: [السؤال، الجهة] */
+const OVER={s:[['h1',1],['m7',-1],['h6',1]],d:[['h1',1],['m6',1],['m2',1]],b:[['h1',-1],['m7',1],['m6',1],['h6',-1],['m2',1]],k:[['h1',-1],['m7',-1],['h6',-1]]};
+const QNAME={h1:'اللمس',m7:'ملمس الجلد',h6:'النشاط',m6:'الصبر على التعب',m2:'البدن جملةً'};
+
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const f=document.getElementById('f'), fs=document.getElementById('fs');
-const CORE=['h1','h2','hr','h4','h8','m1','m2','m7'];
-const RES={h:['h3','h7','h6'],m:['m3','m5','m6','m4']};
-const MAXRES=2;
-let stage=1, shown=[...CORE];
-const fieldHTML=(x,i)=>`<fieldset data-q="${x.id}"><legend><span class="no">${AR(i)}.</span>${esc(x.q)}<span class="tag ${x.ax==='h'?'h':x.ax==='m'?'m':''}">${x.ax==='h'?'حرارة':x.ax==='m'?'رطوبة':'مؤيّد'}</span></legend>
-  <div class="opts">${x.o.map(o=>`<label><input type="${x.multi?'checkbox':'radio'}" name="${x.id}" value="${o[1]}"> ${esc(o[0])}</label>`).join('')}
-  <label><input type="${x.multi?'checkbox':'radio'}" name="${x.id}" value="na"> <span class="note">لا أعرف</span></label></div>
-  ${x.multi?'<div class="warn">يمكنك أن تختار أكثر من وصف، مثل: يابس وثخين.</div>':''}${x.warn?`<div class="warn">${esc(x.warn)}</div>`:''}</fieldset>`;
-const byId=id=>AX.find(x=>x.id===id);
-f.innerHTML=CORE.map((id,i)=>fieldHTML(byId(id),i+1)).join('');
-function needMore(ax){
-  const vals=CORE.filter(id=>byId(id).ax===ax).map(id=>val(id)).filter(v=>v!==undefined&&v!=='na').map(Number);
-  const min=ax==='h'?3:2;
-  const pos=vals.some(v=>v>0), neg=vals.some(v=>v<0);
-  if(pos&&neg) return MAXRES;
-  if(vals.length<min) return Math.min(MAXRES,min-vals.length);
-  if(ax==='h'){const s=vals.reduce((x,y)=>x+y,0)/vals.length; if(Math.abs(s)<0.5&&vals.some(v=>v!==0)) return 1;}
-  return 0;
-}
-fs.innerHTML=ST.map(x=>`<fieldset><legend>${esc(x.q)}<span class="tag">حال</span></legend>
-  <div class="opts">${x.o.map(o=>`<label><input type="radio" name="${x.id}" value="${o[1]}"> ${esc(o[0])}</label>`).join('')}
-  <label><input type="radio" name="${x.id}" value="na"> <span class="note">لا أعرف</span></label></div>
-  </fieldset>`).join('');
 const EN=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').trim();
-const COLORS={abyad_humra:['أبيض مشرب بحمرة',['dam']],ahmar:['أحمر، أو حنطي يميل إلى الحمرة',['dam','safra']],asfar:['أصفر',['safra','dam']],hinti_asfar:['حنطي يميل إلى الصفرة',['safra']],adam:['آدم (أسمر) مشوب بحمرة',['safra']],jassi:['أبيض جصّي لا بريق له',['balgham']],lami:['أبيض لامع',['balgham']],rasasi:['رصاصي',['balgham','sawda']],kamid:['كمد أو أغبر يميل إلى السواد',['sawda']]};
+function quotesOf(src){const m=String(src||'').match(/«[^»]*»/g);return m?m.join(' … '):''}
+const byId=id=>AX.find(x=>x.id===id);
+const ANS={},SEL={},B={},EFF={},WK={},DROP=[],ACC=[];let MAT=null,FAT=null,stage=1,shown=[...CORE],matShown=false;
+
+const fieldHTML=(x,i)=>`<fieldset data-q="${x.id}"><legend><span class="no">${AR(i)}.</span>${esc(x.q)}<span class="tag ${x.ax}">${x.ax==='h'?'حرارة':'رطوبة'}${G[x.g]?' · '+G[x.g]:''}</span></legend>
+ <div class="opts">${x.o.map(o=>`<label><input type="${x.multi?'checkbox':'radio'}" name="${x.id}" value="${o[1]}"> ${esc(o[0])}</label>`).join('')}
+ <label><input type="${x.multi?'checkbox':'radio'}" name="${x.id}" value="na"> <span class="note">${esc(x.na||'لا أعرف')}</span></label></div>
+ ${x.multi?'<div class="warn">يمكنك أن تختار أكثر من وصف، مثل: يابس وثخين.</div>':''}${x.warn?`<div class="warn">${esc(x.warn)}</div>`:''}${x.tahqiq?`<div class="tahqiq">${esc(x.tahqiq)}</div>`:''}
+ ${x.chg?`<div class="tf" id="tf_${x.id}" hidden><p>وهل أنت هكذا منذ صغرك؟</p><div class="opts">${TF.map(t=>`<label><input type="radio" name="${x.id}_t" value="${t[0]}"> ${t[1]}</label>`).join('')}</div></div>`:''}
+ ${quotesOf(x.src)?`<details class="src"><summary>النص</summary><p class="quote">${esc(quotesOf(x.src))}</p></details>`:''}</fieldset>`;
+document.getElementById('f').innerHTML=CORE.map((id,i)=>fieldHTML(byId(id),i+1)).join('');
+document.getElementById('fs').innerHTML=ST.map(x=>`<fieldset><legend>${esc(x.q)}<span class="tag">حال</span></legend>
+ <div class="opts">${x.o.map(o=>`<label><input type="radio" name="${x.id}" value="${o[1]}"> ${esc(o[0])}</label>`).join('')}
+ <label><input type="radio" name="${x.id}" value="na"> <span class="note">لا أعرف</span></label></div>${x.src?`<details class="src"><summary>النص</summary><p class="quote">${esc(quotesOf(x.src))}</p></details>`:''}</fieldset>`).join('');
+document.getElementById('fm').innerHTML=`
+ <fieldset><legend>أيّ هذه تجده في نفسك الآن؟<span class="tag x">مادة</span></legend><div class="opts cols">${MD.map((m,i)=>`<label><input type="checkbox" name="md" value="${m[1]}" id="md${i}"> ${esc(m[0])}</label>`).join('')}</div>
+ <details class="src"><summary>النص</summary><p class="quote">الموجز: «وإن كان المزاج مادياً، دلّ على الصفراوي: الوخز والنخس وقليل ثقل، وعلى الدموي: الثقل والحمرة والتمدد وانتفاخ البدن، وعلى البلغمي: البياض وقلة العطش وكثرة الريق والنعاس والثقل الزائدان، وعلى السوداوي: القحل والسهر وثقل أقل». وزاد الكازروني في المغني ص١١٦–١١٧ ما في القائمة من العطش ومرارة الفم وحلاوته والجشاء الحامض والوسواس والشهوة الكلبية.</p></details></fieldset>
+ <fieldset><legend>ما الذي سبق حالك هذه؟<span class="tag x">قرينة</span></legend><div class="opts">${TQ.map((t,i)=>`<label><input type="checkbox" name="tq" value="${t[1]}" id="tq${i}"> ${esc(t[0])}</label>`).join('')}</div>
+ <details class="src"><summary>النص</summary><p class="quote">الموجز: «وقد يدل على كل ذلك السن، والبلد، والفصل، والتدبير المتقدم». ويُحسب الفصل الحاضر من تاريخ اليوم.</p></details></fieldset>`;
+document.getElementById('f1o').innerHTML='';
+const COLORS={abyad_humra:['أبيض مشرب بحمرة',['d']],ahmar:['أحمر، أو حنطي يميل إلى الحمرة',['d','s']],asfar:['أصفر',['s','d']],hinti_asfar:['حنطي يميل إلى الصفرة',['s']],adam:['آدم (أسمر) مشوب بحمرة',['s']],jassi:['أبيض جصّي لا بريق له',['b']],lami:['أبيض لامع',['b']],rasasi:['رصاصي',['b','k']],kamid:['كمد أو أغبر يميل إلى السواد',['k']]};
 document.getElementById('lawn').insertAdjacentHTML('beforeend',Object.entries(COLORS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join(''));
-const SEXADJ={h1:-1,h2:-1,h3:-1,h4:-1,m1:1,m2:1};
-const B={};const SEL={};let M2AUTO=null;let LAST=null;const EFF={};
-const val=id=>(id in EFF)?EFF[id]:ANS[id];
-function veinEff(){
-  const v=ANS.h2, hr=ANS.hr, fem=B.sex==='f';
-  const hv=hr===undefined||hr==='na'?null:Number(hr);
-  if(v===undefined) return undefined;
-  if(v==='na'||Number(v)===0){ if(hv===null) return v; if(hv>0) return 1; if(hv<0) return fem?(hv<-1?-0.5:0):-1; return 0; }
-  const n=Number(v);
-  if(n>0&&hv!==null&&hv<0&&!fem) return 1;
-  if(n<0&&hv!==null&&hv>0) return -1;
-  return n;
-}
-function bmiInfo(){
-  const h=parseFloat(EN(B.hgt)),w=parseFloat(EN(B.wgt));
-  if(!(h>=100&&h<=230&&w>=25&&w<=300))return null;
-  const bmi=w/((h/100)**2);
-  const v=bmi<20?-1:bmi<=25?0:1;
-  return {bmi,v};
+const SEXADJ={h1:-1,b1:-1,h4:-1,m1:1,m2:1};
+
+function bmiOf(w){const h=parseFloat(EN(B.hgt));w=parseFloat(EN(w));if(!(h>=100&&h<=230&&w>=25&&w<=300))return null;const bmi=w/((h/100)**2);return {bmi,v:bmi<20?-1:bmi<=25?0:1}}
+function setF1(v){
+  const box=document.getElementById('f1o'),key=v>0?'fat':'thin';
+  if(box.dataset.k===key)return;box.dataset.k=key;
+  const O=v>0?[['same','نعم، كنت هكذا منذ شبابي'],['later','لا، زاد وزني بعد ذلك'],['na','لا أعرف']]:[['same','نعم، كنت نحيفاً منذ شبابي'],['later','لا، نحفت بعد ذلك بمرض أو همّ أو تعب'],['na','لا أعرف']];
+  box.innerHTML=O.map(o=>`<label><input type="radio" name="f1" value="${o[0]}"> ${o[1]}</label>`).join('');
+  delete ANS.f1;
 }
 function read(){
+  for(const k of Object.keys(ANS))delete ANS[k];
   for(const el of document.querySelectorAll('input[type=radio]:checked')){if(el.name==='sex')B.sex=el.value;else ANS[el.name]=el.value}
-  for(const x of AX.filter(x=>x.multi)){const c=[...document.querySelectorAll(`input[name="${x.id}"]:checked`)];delete ANS[x.id];delete SEL[x.id];
-    if(!c.length)continue;const nums=c.filter(e=>e.value!=='na');
-    if(!nums.length){ANS[x.id]='na';continue}
-    ANS[x.id]=String(Math.max(-2,Math.min(2,nums.reduce((a,e)=>a+Number(e.value),0))));
-    SEL[x.id]=nums.map(e=>x.o.find(o=>String(o[1])===e.value)[0]);}
-  B.age=document.getElementById('age').value;B.hgt=document.getElementById('hgt').value;B.wgt=document.getElementById('wgt').value;B.lawn=document.getElementById('lawn').value;
+  for(const x of AX.filter(x=>x.multi)){const c=[...document.querySelectorAll(`input[name="${x.id}"]:checked`)];delete SEL[x.id];
+    if(!c.length)continue;const nums=c.filter(e=>e.value!=='na');if(!nums.length){ANS[x.id]='na';continue}
+    ANS[x.id]=String(Math.max(-2,Math.min(2,nums.reduce((a,e)=>a+Number(e.value),0))));SEL[x.id]=nums.map(e=>x.o.find(o=>String(o[1])===e.value)[0]);}
+  ['age','hgt','wgt','lawn','yw'].forEach(id=>B[id]=document.getElementById(id).value);
   const age=parseFloat(EN(B.age));
   document.getElementById('ageNote').textContent=age>=40?'أجب عن الأسئلة بما كنتَ عليه في شبابك، لأن للسن مزاجاً يغيّر الحال: «الشاب حار يابس، والشيخ بارد يابس».':(age>0&&age<16?'المرآة للبالغين، لأن الصبي حار رطب بسنّه، فتغلب على أجوبته كيفية السن لا كيفية الطبع.':'');
-  const bi=bmiInfo(), fs2=document.querySelector('fieldset[data-q="m2"]');
-  for(const k of Object.keys(EFF))delete EFF[k];
-  M2AUTO=null;
-  let body=null;
-  if(bi){body=bi.v;if(fs2)fs2.style.display='none'}
-  else{if(fs2)fs2.style.display='';const r=document.querySelector('input[name="m2"]:checked');if(!r)delete ANS.m2;else if(r.value!=='na')body=Number(r.value)}
-  const ve=veinEff(); if(ve!==undefined)EFF.h2=ve;
-  const vs=ve===undefined||ve==='na'?0:Number(ve);
-  let why='', mv;
-  if(body===null) mv=undefined;
-  else if(body===0){mv=0;why='وبدنك وسط، فلا يُحكم به في الرطوبة واليبوسة.'}
-  else if(vs===0){mv=0;why='ولم تُحسم عروقك، فلا يُعرف أسمنك أو قضافتك من الطبع أم من العادة، فلم يُحسب.'}
-  else{const k=Math.abs(vs)>=2?2:1, W=k===2?(vs>0?'وعروقك واسعة':'وعروقك ضيقة'):(vs>0?'وعروقك تميل إلى السعة بدلالة الشعر':'وعروقك تميل إلى الضيق بدلالة الشعر');
-    if(body>0&&vs<0){mv=k;why=W+'، فسمنك من الطبع، فهو علامة رطوبة.'}
-    else if(body<0&&vs>0){mv=-k;why=W+'، فقضافتك من الطبع، فهي علامة يبس.'}
-    else if(body>0){mv=0;why=W+'، فالسمن عارض من التدبير لا من الطبع، فلم يُحسب.'}
-    else{mv=0;why=W+'، فالقضافة يحتمل أن تكون من العادة، فلم تُحسب.'}}
-  if(mv!==undefined)EFF.m2=mv;
-  if(bi){ANS.m2=String(bi.v);M2AUTO={bmi:bi.bmi,v:bi.v,why};
-    const lab=['قضيف','وسط','سمين'][bi.v+1];
-    document.getElementById('bmiNote').textContent=`بدنك من طولك ووزنك: ${lab} (مؤشر الكتلة ${AR(bi.bmi.toFixed(1)).replace('.','٫')}). ${why}`;
-  } else document.getElementById('bmiNote').textContent=why?('في البدن: '+why.replace(/^و/,'')):'';
+  for(const x of AX.filter(x=>x.chg)){const tf=document.getElementById('tf_'+x.id);if(!tf)continue;const v=ANS[x.id];tf.hidden=!(v!==undefined&&v!=='na'&&Number(v)!==0)}
+  /* البدن: من الطول والوزن، ثم «منذ متى» والجوع */
+  for(const k of Object.keys(EFF))delete EFF[k];for(const k of Object.keys(WK))delete WK[k];
+  const bi=bmiOf(B.wgt),fs2=document.querySelector('fieldset[data-q="m2"]');
+  let v=null;
+  if(bi){v=bi.v;if(fs2)fs2.hidden=true}else{if(fs2)fs2.hidden=false;const r=ANS.m2;if(r!==undefined&&r!=='na')v=Number(r)}
+  const fb=document.getElementById('fatBox');fb.hidden=!(v!==null&&v!==0);
+  FAT=null;let note='';
+  if(v!==null&&v!==0){setF1(v);document.getElementById('f2box').hidden=v<0;
+    document.getElementById('ywL').hidden=!(v>0&&ANS.f1==='later');
+    const f1=ANS.f1,f2=ANS.f2;
+    if(v>0){
+      if(f1==='later'){const yb=bmiOf(B.yw);
+        if(yb&&yb.v<=0){EFF.m2=yb.v;FAT={kind:'acq'};note='سمنك حادث بعد الشباب، فحُسب بدنك من وزنك في نحو العشرين: '+['قضيف','وسط'][yb.v+1]+'.'}
+        else{WK.m2=0;FAT={kind:'acq'};note='سمنك حادث بعد الشباب، فهو عارض من التدبير، فلم يُحسب.'}}
+      else if(f1==='same'&&f2==='weak'){EFF.m2=1;FAT={kind:'nat'};note='سمنك منذ شبابك، وتضعف على الجوع، وهذه علامة السمن «الجبلي الطبيعي»، فحُسب رطوبةً، وحُسب علامةَ برد.'}
+      else if(f1==='same'&&f2==='patient'){WK.m2=0;FAT={kind:'acq'};note='تصبر على الجوع، والسمين بالطبع «يضعف على الجوع»، فسمنك أقرب إلى المكتسب، فلم يُحسب.'}
+      else{EFF.m2=1;WK.m2=.5;note='لم يتبيّن أسمنك من الطبع أم من التدبير، فحُسب بنصف وزنه.'}
+    }else{
+      if(f1==='later'){WK.m2=0;note='نحولك حادث، و«الهزال العارض فوق الكائن بالطبع»، فلم يُحسب.'}
+      else if(f1==='same'){EFF.m2=-1;note='نحافتك منذ شبابك، فحُسبت يبساً.'}
+      else{EFF.m2=-1;WK.m2=.5;note='لم يتبيّن أنحافتك من الطبع أم عارضة، فحُسبت بنصف وزنها.'}
+    }
+  }
+  if(bi&&EFF.m2===undefined&&WK.m2===undefined)EFF.m2=v;
+  if(bi&&EFF.m2!==undefined)ANS.m2=String(bi.v);
+  document.getElementById('bmiNote').textContent=bi?`بدنك من طولك ووزنك: ${['قضيف','وسط','سمين'][bi.v+1]} (مؤشر الكتلة ${AR(bi.bmi.toFixed(1)).replace('.','٫')}). ${note}`:(note?'في البدن: '+note:'');
 }
-function axis(list,hot){
+const val=id=>(id in EFF)?EFF[id]:ANS[id];
+/* معامل كل جواب: الوقت، والخلط الظاهر، والجنس */
+function factor(x,v,hot,log){
+  let k=1;
+  if(x.coldOnly&&hot)return 0;
+  if(x.chg&&Number(v)!==0){const t=ANS[x.id+'_t'];
+    if(t==='harm'){if(log){DROP.push([x.q,'حدث بعد أن لم يكن ويؤذيك، وهذان شرطا العارض في الموجز.']);ACC.push([x.id,Math.sign(Number(v))])}return 0}
+    if(t==='hab'){k=.5;if(log)DROP.push([x.q,'حدث بعد ذلك ولا يؤذيك، فحُسب بنصف وزنه، لأن العارض إذا رسخ «صار له كالطبيعي» (القانون ج١ ص٢٧٢).'])}}
+  if(MAT&&!(x.id==='m2'&&FAT&&FAT.kind==='nat')){const o=OVER[MAT].find(p=>p[0]===x.id);if(o&&Math.sign(Number(v))===o[1]){if(log)DROP.push([x.q,'يوافق غلبة '+HUM[MAT]+' الظاهرة في حالك، فلا يُعرف أهو من الطبع أم من الخلط.']);return 0}}
+  if(x.id in WK)k*=WK[x.id];
+  if(B.sex==='f'&&SEXADJ[x.id]&&Math.sign(Number(v))===SEXADJ[x.id])k*=.5;
+  return k;
+}
+function axis(ax,hot,log){
   let num=0,den=0,n=0;
-  for(const x of list){const v=val(x.id);if(v===undefined||v==='na')continue;if(x.coldOnly&&hot)continue;const w=x.w||1;let k=(x.posHalf&&Number(v)>0)?0.5:1;if(B.sex==='f'&&SEXADJ[x.id]&&Math.sign(Number(v))===SEXADJ[x.id])k*=0.5;num+=w*k*Number(v);den+=w*2;n++}
+  for(const x of AX.filter(x=>x.ax===ax)){const v=val(x.id);if(v===undefined||v==='na')continue;const k=factor(x,v,hot,log);if(k===0)continue;const w=x.w||1;num+=w*k*Number(v);den+=w*2;n++}
+  if(ax==='h'&&FAT&&FAT.kind==='nat'){num+=2*-1;den+=2*2;n++}
   return {score:den?num/den:0,n};
 }
-function calc(){
-  read();
-  const h=axis(AX.filter(x=>x.ax==='h')), m=axis(AX.filter(x=>x.ax==='m'),axis(AX.filter(x=>x.ax==='h')).score>=0);
-  const sH=ANS.s1&&ANS.s1!=='na'?Number(ANS.s1):0, sM=ANS.s2&&ANS.s2!=='na'?Number(ANS.s2):0;
-  return {h,m,hOk:h.n>=3,mOk:m.n>=2,state:{x:sH,y:sM,any:sH!==0||sM!==0}};
+function calc(log){
+  DROP.length=0;ACC.length=0;read();
+  const h=axis('h',true,log),m=axis('m',h.score>=0,log);
+  const s1=ANS.s1&&ANS.s1!=='na'?Number(ANS.s1):0,s3=ANS.s3&&ANS.s3!=='na'?Number(ANS.s3):0,s2=ANS.s2&&ANS.s2!=='na'?Number(ANS.s2):0;
+  const hx=s1!==0&&s1===s3?s1:0;
+  return {h,m,hOk:h.n>=3,mOk:m.n>=2,state:{x:hx,y:s2,any:hx!==0||s2!==0,half:s1!==0&&s3===0||s3!==0&&s1===0}};
+}
+function needMore(ax){
+  const vals=shown.filter(id=>byId(id).ax===ax).map(id=>{const x=byId(id),v=val(id);if(v===undefined||v==='na')return null;return factor(x,v,true,false)?Number(v):null}).filter(v=>v!==null);
+  const min=ax==='h'?3:2,pos=vals.some(v=>v>0),neg=vals.some(v=>v<0);
+  if(pos&&neg)return MAXRES;
+  if(vals.length<min)return Math.min(MAXRES,min-vals.length);
+  if(ax==='h'){const s=vals.reduce((a,b)=>a+b,0)/vals.length;if(Math.abs(s)<.5&&vals.some(v=>v!==0))return 1}
+  return 0;
+}
+function season(){const m=new Date().getMonth()+1;return m>=3&&m<=5?'d':m>=6&&m<=8?'s':m>=9&&m<=11?'k':'b'}
+function matter(){
+  if(!matShown)return null;
+  const sc={s:0,d:0,b:0,k:0},why={s:[],d:[],b:[],k:[]};
+  document.querySelectorAll('input[name="md"]:checked').forEach(e=>{sc[e.value]+=1;why[e.value].push(e.parentNode.textContent.trim())});
+  document.querySelectorAll('input[name="tq"]:checked').forEach(e=>{sc[e.value]+=.5;why[e.value].push(e.parentNode.textContent.trim())});
+  const se=season();if(Object.values(sc).some(v=>v>0)){sc[se]+=.5;why[se].push('الفصل الحاضر')}
+  const r=Object.entries(sc).sort((a,b)=>b[1]-a[1]);
+  return r[0][1]>=2.5&&r[0][1]-r[1][1]>=1?{h:r[0][0],why:why[r[0][0]]}:null;
 }
 function humorName(h,m){
-  if(Math.abs(h)<0.15) return Math.abs(m)<0.15?'المعتدل':'معتدل في الحرارة والبرودة';
-  if(Math.abs(m)<0.15) return h>0?'حارّ معتدل الرطوبة: بين الدموي والصفراوي':'بارد معتدل الرطوبة: بين البلغمي والسوداوي';
-  if(h>0) return m>0?'الدموي':'الصفراوي';
-  return m>0?'البلغمي':'السوداوي';
+  if(Math.abs(h)<.15)return Math.abs(m)<.15?'المعتدل':'معتدل في الحرارة والبرودة';
+  if(Math.abs(m)<.15)return h>0?'حارّ معتدل الرطوبة: بين الدموي والصفراوي':'بارد معتدل الرطوبة: بين البلغمي والسوداوي';
+  return h>0?(m>0?'الدموي':'الصفراوي'):(m>0?'البلغمي':'السوداوي');
 }
 function explain(h,m){
-  if(Math.abs(h)<0.15) return `حرارتك وبرودتك معتدلتان، وهما الفاعلتان. ${Math.abs(m)<0.15?'ورطوبتك ويبوستك معتدلتان كذلك':'وتميل إلى '+(m>0?'الرطوبة':'اليبوسة')}.`;
+  if(Math.abs(h)<.15)return `حرارتك وبرودتك معتدلتان، وهما الفاعلتان. ${Math.abs(m)<.15?'ورطوبتك ويبوستك معتدلتان كذلك':'وتميل إلى '+(m>0?'الرطوبة':'اليبوسة')}.`;
   const side=h>0?'الحارّين: الدموي والصفراوي':'الباردين: البلغمي والسوداوي';
-  const pick=Math.abs(m)<0.15?'ولم تفصل الرطوبة واليبوسة بينهما':(h>0?(m>0?'والرطوبة تجعلك دموياً':'واليبوسة تجعلك صفراوياً'):(m>0?'والرطوبة تجعلك بلغمياً':'واليبوسة تجعلك سوداوياً'));
-  return `حسمت الحرارة والبرودة أنك ${h>0?'حارّ':'بارد'}${Math.abs(h)>=0.6?' بقوة':''}، فأنت من ${side}، ${pick}.`;
+  const pick=Math.abs(m)<.15?'ولم تفصل الرطوبة واليبوسة بينهما':(h>0?(m>0?'والرطوبة تجعلك دموياً':'واليبوسة تجعلك صفراوياً'):(m>0?'والرطوبة تجعلك بلغمياً':'واليبوسة تجعلك سوداوياً'));
+  return `حسمت الحرارة والبرودة أنك ${h>0?'حارّ':'بارد'}${Math.abs(h)>=.6?' بقوة':''}، فأنت من ${side}، ${pick}.`;
 }
-function heatWord(v){return Math.abs(v)<0.15?'معتدلة':(v>0?'حارّة':'باردة')+(Math.abs(v)>=0.6?' بقوة':'')}
-function moistWord(v){return Math.abs(v)<0.15?'معتدلة':(v>0?'رطبة':'يابسة')+(Math.abs(v)>=0.6?' بقوة':'')}
-function confidence(list){
-  const vals=[];for(const x of list){const v=val(x.id);if(v===undefined||v==='na')continue;vals.push(Number(v)/2)}
-  const min=list.length&&list[0].ax==='m'?2:3;
-  if(vals.length<min) return {label:'منخفضة',why:'أجبتَ عن أسئلة قليلة'};
-  const pos=vals.some(v=>v>0), neg=vals.some(v=>v<0);
-  const mean=vals.reduce((a,b)=>a+b,0)/vals.length;
-  const sd=Math.sqrt(vals.reduce((a,b)=>a+(b-mean)**2,0)/vals.length);
-  if(!(pos&&neg)&&sd<0.35) return {label:'عالية',why:'أجوبتك متفقة'};
-  if(sd<0.6) return {label:'متوسطة',why:'في أجوبتك بعض التباين'};
+function confidence(ax){
+  const vals=[];for(const x of AX.filter(x=>x.ax===ax)){const v=val(x.id);if(v===undefined||v==='na')continue;if(!factor(x,v,true,false))continue;vals.push(Number(v)/2)}
+  if(vals.length<(ax==='m'?2:3))return {label:'منخفضة',why:'أجبتَ عن أسئلة قليلة'};
+  const pos=vals.some(v=>v>0),neg=vals.some(v=>v<0),mean=vals.reduce((a,b)=>a+b,0)/vals.length,sd=Math.sqrt(vals.reduce((a,b)=>a+(b-mean)**2,0)/vals.length);
+  if(!(pos&&neg)&&sd<.35)return {label:'عالية',why:'أجوبتك متفقة'};
+  if(sd<.6)return {label:'متوسطة',why:'في أجوبتك بعض التباين'};
   return {label:'منخفضة',why:'أجوبتك متعارضة، فالحكم غير حاسم'};
-}
-function colorLine(h,m){
-  if(!B.lawn||Math.abs(h)<0.15||Math.abs(m)<0.15)return '';
-  const key=h>0?(m>0?'dam':'safra'):(m>0?'balgham':'sawda');
-  const nm={dam:'الدموي',safra:'الصفراوي',balgham:'البلغمي',sawda:'السوداوي'}[key];
-  const c=COLORS[B.lawn];
-  return c[1].includes(key)?`<p>ولونك «${c[0]}» بين أهل بلدك يوافق ${nm} في الكتب.</p>`:`<p class="note">ولونك «${c[0]}» بين أهل بلدك لا يوافق ما في الكتب ${{dam:'للدموي',safra:'للصفراوي',balgham:'للبلغمي',sawda:'للسوداوي'}[key]}. واللون يختلف بالبلاد والعادة، فلا يُنقض به الحكم، لكن يحسن أن تراجع أجوبتك.</p>`;
 }
 function topEvidence(){
   const rows=[];
-  for(const x of AX){if(x.ax==='x')continue;const v=val(x.id);if(v===undefined||v==='na'||Number(v)===0)continue;
+  for(const x of AX){const v=val(x.id);if(v===undefined||v==='na'||Number(v)===0)continue;const k=factor(x,v,true,false);if(!k)continue;
     const opt=x.o.find(o=>String(o[1])===String(ANS[x.id]));
-    rows.push({s:Math.abs(Number(v))*(x.w||1),q:x.id==='m2'?'البدن مع العروق'+(M2AUTO?' (من الطول والوزن)':''):x.q,a:SEL[x.id]?SEL[x.id].join('، '):(opt?opt[0]:''),src:x.src,ax:x.ax});}
+    rows.push({s:Math.abs(Number(v))*(x.w||1)*k,q:x.q,a:SEL[x.id]?SEL[x.id].join('، '):(x.id==='m2'&&!opt?'من الطول والوزن':(opt?opt[0]:'')),src:x.src})}
+  if(FAT&&FAT.kind==='nat')rows.push({s:4,q:'السمن مع الضعف على الجوع',a:'سمن جبلي',src:'القانون ج١ ص١٥٩: «وأما السمين والشحم فيدلان على البرودة… فإن كان مع ذلك ضيق من العروق وقلة من الدم، وكان صاحبه يضعف على الجوع… دلّ على أن هذا المزاج جبلي طبيعي».'});
   return rows.sort((a,b)=>b.s-a.s).slice(0,4);
 }
+function colorLine(h,m){
+  if(!B.lawn||Math.abs(h)<.15||Math.abs(m)<.15)return '';
+  const key=h>0?(m>0?'d':'s'):(m>0?'b':'k'),nm={d:'الدموي',s:'الصفراوي',b:'البلغمي',k:'السوداوي'}[key],c=COLORS[B.lawn];
+  return c[1].includes(key)?`<p>ولونك «${c[0]}» بين أهل بلدك يوافق ${nm} في الكتب.</p>`:`<p class="note">ولونك «${c[0]}» بين أهل بلدك لا يوافق ما في الكتب لـ${nm}. واللون يتغيّر بالبلد والعادة والخلط، فلا يُنقض به الحكم.</p>`;
+}
 function draw(){
-  const r=calc(), g=document.getElementById('pt');
-  const X=v=>v*100, Y=v=>-v*100;
+  const r=calc(true),g=document.getElementById('pt'),X=v=>v*100,Y=v=>-v*100;
   let s=`<circle r="14" fill="none" stroke="var(--gold)" stroke-dasharray="3 3"/>`;
-  if(r.hOk&&r.mOk){
-    const x=r.h.score*0.9, y=r.m.score*0.9;
-    const conf=confidence(AX.filter(q=>q.ax==='h')).label==='عالية'?0.12:0.25;
-    s+=`<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${conf*100}" ry="${conf*100}" fill="var(--ink)" opacity=".08"/>`;
-    if(r.state.any){
-      const sx=r.state.x*0.6, sy=r.state.y*0.6;
-      s+=`<circle cx="${X(sx)}" cy="${Y(sy)}" r="6" fill="var(--muted)" opacity=".5"/>`;
-    }
-    s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="7" fill="var(--ink)"/>`;
-    s+=`<text x="${X(x)+11}" y="${Y(y)+4}" font-size="12" fill="var(--ink)" text-anchor="end">أنت</text>`;
-  } else {
-    if(r.hOk) s+=`<line x1="-100" y1="0" x2="100" y2="0" stroke="var(--hot)" stroke-width="4" opacity=".4"/>`;
-    if(r.mOk) s+=`<line x1="0" y1="-100" x2="0" y2="100" stroke="var(--moist)" stroke-width="4" opacity=".4"/>`;
-    s+=`<text x="0" y="-108" font-size="11" text-anchor="middle" fill="var(--muted)">لم تكفِ الأجوبة لرسم النقطة</text>`;
-  }
-  g.innerHTML=s;
   const out=document.getElementById('out');
   if(!(r.hOk&&r.mOk)){
-    out.innerHTML=`<div class="res"><p class="note">أجب عن ثلاثة أسئلة على الأقل في الحرارة والبرودة، وسؤالين في الرطوبة واليبوسة، لترسم النقطة.</p></div>`;return;}
-  const name=humorName(r.h.score,r.m.score);
-  LAST={at:new Date().toISOString(),tab:name,h:+r.h.score.toFixed(3),m:+r.m.score.toFixed(3),hn:r.h.n,mn:r.m.n,ans:Object.assign({},ANS),shown:[...shown],sex:B.sex||'',age:EN(B.age),hgt:EN(B.hgt),wgt:EN(B.wgt),bmi:M2AUTO?+M2AUTO.bmi.toFixed(1):null,m2auto:!!M2AUTO,lawn:B.lawn||'',state:r.state,sel:Object.assign({},SEL)};
-  const ch=confidence(AX.filter(q=>q.ax==='h')), cm=confidence(AX.filter(q=>q.ax==='m'));
-  const ev=topEvidence().map(e=>`<li><b>${esc(e.q)}</b> — ${esc(e.a)}<div class="src">${esc(quotesOf(e.src))}</div></li>`).join('');
-  const stateTxt=r.state.any?`<p>حالك الآن تميل إلى ${[r.state.x>0?'الحرّ':r.state.x<0?'البرد':'',r.state.y>0?'الرطوبة':r.state.y<0?'اليبس':''].filter(Boolean).join(' و')}، وهذا عارض، وليس من طبعك.</p>`:'';
+    if(r.hOk)s+=`<line x1="-100" y1="0" x2="100" y2="0" stroke="var(--hot)" stroke-width="4" opacity=".4"/>`;
+    if(r.mOk)s+=`<line x1="0" y1="-100" x2="0" y2="100" stroke="var(--moist)" stroke-width="4" opacity=".4"/>`;
+    s+=`<text x="0" y="-108" font-size="11" text-anchor="middle" fill="var(--muted)">لم تكفِ الأجوبة لرسم النقطة</text>`;g.innerHTML=s;
+    LASTOK=false;out.innerHTML=stage>1?`<div class="res"><p class="note">أجب عن ثلاثة أسئلة على الأقل في الحرارة والبرودة، وسؤالين في الرطوبة واليبوسة، مما يُحسب لطبعك.</p></div>`:'';return}
+  const x=r.h.score*.9,y=r.m.score*.9,conf=confidence('h').label==='عالية'?.12:.25;
+  s+=`<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${conf*100}" ry="${conf*100}" fill="var(--ink)" opacity=".08"/>`;
+  const sx=(r.state.x||(MAT?QUAL[MAT][0]:0))*.6,sy=(r.state.y||(MAT?QUAL[MAT][1]:0))*.6;
+  if(r.state.any||MAT)s+=`<circle cx="${X(sx)}" cy="${Y(sy)}" r="6" fill="var(--muted)" opacity=".5"/>`;
+  s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="7" fill="var(--ink)"/><text x="${X(x)+11}" y="${Y(y)+4}" font-size="12" fill="var(--ink)" text-anchor="end">أنت</text>`;
+  g.innerHTML=s;
+  const ch=confidence('h'),cm=confidence('m');
+  const ev=topEvidence().map(e=>`<li><b>${esc(e.q)}</b>: ${esc(e.a)}<div class="src">${esc(quotesOf(e.src))}</div></li>`).join('');
+  const acc=[];
+  for(const [id] of ACC){const x=byId(id),o=x.o.find(o=>String(o[1])===String(ANS[id]));acc.push(`${QNAME[id]||x.q}: ${SEL[id]?SEL[id].join('، '):(o?o[0]:'')}، حدث ويؤذيك`)}
+  if(r.state.x)acc.push(r.state.x>0?'يؤذيك الحرّ ويسوء حالك في الصيف: حرارة عارضة':'يؤذيك البرد ويسوء حالك في الشتاء: برودة عارضة');
+  else if(r.state.half)acc.push('أجبتَ في الأذى والفصل بجوابين لا يتفقان، فلم يُحكم بحرارة ولا برودة عارضة');
+  if(r.state.y)acc.push(r.state.y>0?'ترهّل وسيلان لعاب وكثرة نوم: رطوبة عارضة':'تقشّف وسهر ونحول: يبس عارض');
+  if(MAT)acc.push(`علامات غلبة ${HUM[MAT]}: ${MAT_WHY.join('، ')}`);
+  if(FAT&&FAT.kind==='acq')acc.push('السمن عارض من التدبير');
+  LASTOK=true;LASTR={tab:humorName(r.h.score,r.m.score),h:r.h.score,m:r.m.score,acc:acc.slice()};
   out.innerHTML=`<div class="res">
     <p class="eyebrow">الغالب على طبعك</p>
-    <h3 style="font-family:Amiri,serif;font-size:1.8rem;color:var(--accent);margin:4px 0">${esc(name)}</h3>
+    <h3 style="font-family:Amiri,serif;font-size:1.8rem;color:var(--accent);margin:4px 0">${esc(humorName(r.h.score,r.m.score))}</h3>
     <p>${explain(r.h.score,r.m.score)}</p>
     <p class="note">درجة اليقين في الحرارة والبرودة: <b>${ch.label}</b> (${ch.why}). وفي الرطوبة واليبوسة: <b>${cm.label}</b> (${cm.why}).</p>
-    ${stateTxt}
     ${colorLine(r.h.score,r.m.score)}
     ${B.sex==='f'?'<p class="note">وقيست أجوبتك إلى النساء، فخُفّف وزن علامات البرد والرطوبة، لأن «الإناث أبرد أمزجة من الذكور… وأرطب».</p>':''}
-    <p><b>أقوى ما دلّ عليك:</b></p><ol style="padding-inline-start:20px">${ev}</ol>
-    <p class="note">الدائرة الصغيرة حول نقطتك هي مدى الاحتمال: كلما زادت التعارضات اتسعت.</p>
+    <h4>حالك الآن</h4>
+    ${acc.length?`<ul>${acc.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><p class="note">وهذا عارض، وليس من طبعك. والنقطة الباهتة في الخريطة جهته.</p>`:'<p class="note">لم يظهر في أجوبتك عارض.</p>'}
+    ${DROP.length?`<h4>ما لم يُحسب لطبعك ولماذا</h4><ul class="drop">${DROP.map(d=>`<li><b>${esc(d[0])}</b>: ${esc(d[1])}</li>`).join('')}</ul>`:''}
+    <h4>أقوى ما دلّ على طبعك</h4><ol>${ev}</ol>
+    <p class="note">الدائرة الصغيرة حول نقطتك مدى الاحتمال: كلما زادت التعارضات اتسعت.</p>
     <p class="note" id="saveNote" aria-live="polite"></p>
   </div>`;
 }
-function count(){read();const n=shown.filter(id=>id in ANS).length;document.getElementById('prog').textContent=`أجبتَ عن ${AR(n)} من ${AR(shown.length)}`}
+let MAT_WHY=[];
+function count(){read();const n=shown.filter(id=>id in ANS||(id==='m2'&&'m2' in EFF)).length;document.getElementById('prog').textContent=`أجبتَ عن ${AR(n)} من ${AR(shown.length)}`}
+function hasHarm(){return AX.some(x=>{const v=val(x.id);return x.chg&&ANS[x.id+'_t']==='harm'&&v!==undefined&&v!=='na'&&Number(v)!==0})}
+function needMatter(){
+  const r=calc(false);
+  return hasHarm()||r.state.any||r.state.half||needMore('h')>0||needMore('m')>0||confidence('h').label==='منخفضة';
+}
 document.getElementById('go').addEventListener('click',()=>{
   read();
   if(stage===1){
-    const add=[], why=[];const hotNow=axis(AX.filter(x=>x.ax==='h')).score>=0;
+    stage=2;const add=[],why=[];const hotNow=axis('h',true,false).score>=0;
     for(const ax of ['h','m']){const k=needMore(ax);if(k){let pool=RES[ax].filter(id=>!(byId(id).coldOnly&&hotNow));if(!hotNow)pool=[...pool.filter(id=>byId(id).coldOnly),...pool.filter(id=>!byId(id).coldOnly)];add.push(...pool.slice(0,k));why.push(ax==='h'?'الحرارة والبرودة':'الرطوبة واليبوسة')}}
-    stage=2;
-    if(add.length){
-      shown=[...CORE,...add];
+    if(add.length){shown=[...CORE,...add];
       document.getElementById('moreNote').innerHTML=`<p class="warn">تعارضت أجوبتك أو قلّت في ${why.join(' و')}، فهذه أسئلة تفصل فيها.</p>`;
       document.getElementById('more').innerHTML=add.map((id,i)=>fieldHTML(byId(id),CORE.length+i+1)).join('');
-      document.getElementById('go').textContent='اعرض موضعي';
-      count();
-      document.getElementById('moreNote').scrollIntoView({behavior:'smooth'});
-      return;
-    }
+      count();document.getElementById('moreNote').scrollIntoView({behavior:'smooth'});return}
   }
+  if(stage===2){
+    stage=3;
+    if(needMatter()){matShown=true;const r=calc(false),w=[];
+      if(hasHarm())w.push('ذكرتَ علامة حدثت بعد أن لم تكن وتؤذيك');if(r.state.any)w.push('ذكرتَ في حالك ما يدل على عارض');
+      if(needMore('h')||needMore('m')||confidence('h').label==='منخفضة')w.push('ما زالت أجوبتك متعارضة أو قليلة');
+      const mb=document.getElementById('matBox');mb.hidden=false;
+      document.getElementById('matWhy').textContent=w.join('، و')+'. فهذه علامات الخلط الزائد في الموجز، تبيّن هل في حالك مادة، فيُسقط من حساب طبعك ما يوافقها.';
+      mb.scrollIntoView({behavior:'smooth'});return}
+  }
+  const mt=matter();MAT=mt?mt.h:null;MAT_WHY=mt?mt.why:[];
+  const rr=calc(false);
+  if(!(rr.hOk&&rr.mOk)){const add=[];for(const [ax,ok] of [['h',rr.hOk],['m',rr.mOk]]){if(ok)continue;add.push(...RES[ax].filter(id=>!shown.includes(id)).slice(0,2))}
+    if(add.length){const n0=shown.length;shown=[...shown,...add];
+      document.getElementById('more').insertAdjacentHTML('beforeend',add.map((id,i)=>fieldHTML(byId(id),n0+i+1)).join(''));
+      document.getElementById('moreNote').innerHTML='<p class="warn">بعد إسقاط ما لا يُحسب لطبعك قلّت الأجوبة، فهذه أسئلة أخرى.</p>';
+      count();document.getElementById('moreNote').scrollIntoView({behavior:'smooth'});return}}
   if(!useAllowed())return;
-  LAST=null;draw();if(LAST){const sg=useSig(),sent=sentGet();if(!sent.includes(sg)){sent.push(sg);try{localStorage.setItem('mizan_sent',JSON.stringify(sent.slice(-20)))}catch(e){}SENT_SIG=sg;sendSheet()}else setSaveNote('حُفظت نتيجتك. شكراً لك.')}document.getElementById('out').scrollIntoView({behavior:'smooth'});
+  draw();if(LASTOK){const sg=useSig(),sent=sentGet();if(!sent.includes(sg)){sent.push(sg);try{localStorage.setItem('mizan_sent',JSON.stringify(sent.slice(-20)))}catch(e){}sendSheet()}else setSaveNote('حُفظت نتيجتك. شكراً لك.')}
+  document.getElementById('out').scrollIntoView({behavior:'smooth'});
 });
+document.getElementById('reset').addEventListener('click',()=>{
+  LASTOK=false;['pname','age','hgt','wgt','lawn','yw'].forEach(id=>document.getElementById(id).value='');for(const k of Object.keys(B))delete B[k];
+  stage=1;shown=[...CORE];matShown=false;MAT=null;MAT_WHY=[];document.getElementById('matBox').hidden=true;
+  document.getElementById('more').innerHTML='';document.getElementById('moreNote').innerHTML='';document.getElementById('f1o').dataset.k='';
+  document.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(i=>i.checked=false);
+  for(const k of Object.keys(ANS))delete ANS[k];document.getElementById('out').innerHTML='';count();draw();drawArm();window.scrollTo({top:0,behavior:'smooth'});
+});
+function drawArm(){
+  const bi=bmiOf(document.getElementById('wgt').value),mr=document.querySelector('input[name="m2"]:checked');
+  const b=bi?bi.v:(mr&&mr.value!=='na'?Number(mr.value):0);
+  const ve=document.querySelector('input[name="h2"]:checked'),v=ve&&ve.value!=='na'?Number(ve.value):null;
+  const kc=[...document.querySelectorAll('input[name="m7"]:checked')].filter(e=>e.value!=='na');const k=kc.length?Math.max(-2,Math.min(2,kc.reduce((a,e)=>a+Number(e.value),0))):null;
+  const D=b>0?'M45 290C40 190 70 100 85 0H215C230 100 260 190 255 290Z':b<0?'M88 290C92 190 98 100 100 0H200C202 100 208 190 212 290Z':'M66 290C66 190 84 100 92 0H208C216 100 234 190 234 290Z';
+  document.getElementById('armBody').setAttribute('d',D);document.getElementById('armClipP').setAttribute('d',D);
+  const vs=document.getElementById('vs');vs.style.strokeWidth=v===null?7:v>0?14:v<0?3.5:8;vs.style.opacity=v===null?.35:.9;
+  document.getElementById('dryTex').setAttribute('opacity',k!==null&&k<0?(k<-1?1:.5):0);
+  document.getElementById('sheen').setAttribute('opacity',k!==null&&k>0?(k>1?1:.55):0);
+  const L=['بدن '+(b>0?'سمين':b<0?'قضيف':'وسط')+(bi?' (من طولك ووزنك)':mr?'':' (لم يُعرف بعد)')];
+  if(v!==null)L.push('عروق '+(v>0?'واسعة':v<0?'ضيقة':'وسط'));
+  if(kc.length)L.push('جلد '+kc.map(e=>e.parentNode.textContent.trim()).join(' '));
+  document.getElementById('armCap').textContent=L.join('، ');
+}
+document.addEventListener('change',()=>{drawArm();count()});
+document.addEventListener('input',e=>{if(['age','hgt','wgt','yw'].includes(e.target.id)){drawArm();count()}});
+const tt=document.getElementById('totop');
+addEventListener('scroll',()=>{tt.hidden=scrollY<400},{passive:true});
+tt.addEventListener('click',()=>{const r=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});setTimeout(()=>{if(scrollY>0&&r)window.scrollTo(0,0)},700)});
+let LASTOK=false,LASTR=null;
+function heatWord(v){return Math.abs(v)<.15?'معتدلة':(v>0?'حارّة':'باردة')+(Math.abs(v)>=.6?' بقوة':'')}
+function moistWord(v){return Math.abs(v)<.15?'معتدلة':(v>0?'رطبة':'يابسة')+(Math.abs(v)>=.6?' بقوة':'')}
+function setSaveNote(s){const el=document.getElementById('saveNote');if(el)el.textContent=s}
 // حدّ الاستعمال: مرتان لكل متصفح (يُعدّ في المتصفح نفسه). الإجابة نفسها إن أُعيدت لا تُعدّ مرة ثانية
-const USE_MAX=2, USE_KEY='mizan_uses';
-let SENT_SIG='';  // لا تُحفظ النتيجة نفسها في الجدول مرة ثانية، ولو بعد إعادة فتح الصفحة
-function sentGet(){try{const a=JSON.parse(localStorage.getItem('mizan_sent')||'[]');return Array.isArray(a)?a:[]}catch(e){return SENT_SIG?[SENT_SIG]:[]}}
+const USE_MAX=2,USE_KEY='mizan_uses';
+function sentGet(){try{const a=JSON.parse(localStorage.getItem('mizan_sent')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
 function usesGet(){try{const a=JSON.parse(localStorage.getItem(USE_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
-function useSig(){const v=['pname','age','hgt','wgt','lawn'].map(id=>(document.getElementById(id)||{}).value||'');const sx=document.querySelector('input[name="sex"]:checked');return JSON.stringify([ANS,v,sx?sx.value:''])}
+function checkedVals(n){return [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(e=>e.parentNode.textContent.trim())}
+function useSig(){const v=['pname','age','hgt','wgt','lawn','yw'].map(id=>(document.getElementById(id)||{}).value||'');const sx=document.querySelector('input[name="sex"]:checked');return JSON.stringify([ANS,v,sx?sx.value:'',checkedVals('md'),checkedVals('tq')])}
 function limitShow(){
   if(!document.getElementById('limitMsg')){const d=document.createElement('div');d.id='limitMsg';d.className='notice';
     d.innerHTML='<b>استعملتَ المرآة مرتين،</b> وهذا حدّها لكل زائر. شكراً لك.';document.querySelector('h1').after(d)}
@@ -419,77 +528,25 @@ function useAllowed(){
   return true;
 }
 if(USE_MAX&&usesGet().length>=USE_MAX)limitShow();
-document.getElementById('reset').addEventListener('click',()=>{LAST=null;document.getElementById('pname').value='';['age','hgt','wgt','lawn'].forEach(id=>document.getElementById(id).value='');for(const k of Object.keys(B))delete B[k];stage=1;shown=[...CORE];document.getElementById('more').innerHTML='';document.getElementById('moreNote').innerHTML='';document.getElementById('go').textContent='اعرض موضعي';document.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(i=>i.checked=false);for(const k of Object.keys(ANS))delete ANS[k];count();draw();document.getElementById('out').innerHTML='';drawArm()});
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const HP=Array.from({length:230},()=>[rnd(),rnd(),rnd()]);
-function drawArm(){
-  B.hgt=document.getElementById('hgt').value;B.wgt=document.getElementById('wgt').value;
-  const bi=bmiInfo();const mr=document.querySelector('input[name="m2"]:checked');
-  const b=bi?bi.v:(mr&&mr.value!=='na'?Number(mr.value):0);
-  const g=n=>{const e=document.querySelector(`input[name="${n}"]:checked`);return e&&e.value!=='na'?Number(e.value):null};
-  const v=g('h2'),h=g('hr');const kc=[...document.querySelectorAll('input[name="m7"]:checked')].filter(e=>e.value!=='na');const k=kc.length?Math.max(-2,Math.min(2,kc.reduce((a,e)=>a+Number(e.value),0))):null;const kl=kc.map(e=>e.parentNode.textContent.trim());
-  const D=b>0?'M45 290C40 190 70 100 85 0H215C230 100 260 190 255 290Z':b<0?'M88 290C92 190 98 100 100 0H200C202 100 208 190 212 290Z':'M66 290C66 190 84 100 92 0H208C216 100 234 190 234 290Z';
-  document.getElementById('armBody').setAttribute('d',D);document.getElementById('armClipP').setAttribute('d',D);
-  const vs=document.getElementById('vs');vs.style.strokeWidth=v===null?7:v>0?14:v<0?3.5:8;vs.style.opacity=v===null?.35:.9;
-  document.getElementById('dryTex').setAttribute('opacity',k!==null&&k<0?(k<-1?1:.5):0);
-  document.getElementById('sheen').setAttribute('opacity',k!==null&&k>0?(k>1?1:.55):0);
-  const N=h===null?0:h>=2?230:h===0?90:h===-1?22:0;let d='';
-  for(let i=0;i<N;i++){const y=8+HP[i][0]*272,t=y/290,w=b>0?62+46*t:b<0?47+13*t:54+30*t,x=150+(HP[i][1]*2-1)*w,l=9+HP[i][2]*7;d+='M'+x.toFixed(1)+' '+y.toFixed(1)+'q'+(HP[i][2]*5-1).toFixed(1)+' '+(l/2).toFixed(1)+' '+(HP[i][1]*8-3).toFixed(1)+' '+l.toFixed(1)}
-  document.getElementById('hair').innerHTML=d?'<path d="'+d+'" style="stroke:var(--hair);stroke-width:1.5"/>':'';
-  const L=[];
-  L.push('بدن '+(b>0?'سمين':b<0?'قضيف':'وسط')+(bi?' (من طولك ووزنك)':mr?'':' (لم يُعرف بعد)'));
-  L.push(v===null?'العروق: لم تُختر':'عروق '+(v>0?'واسعة':v<0?'ضيقة':'وسط'));
-  L.push(h===null?'الشعر: لم يُختر':'شعر '+(h>=2?'كثيف':h===0?'وسط':h===-1?'قليل':'لا يوجد'));
-  if(kl.length)L.push('جلد '+kl.join(' '));
-  document.getElementById('armCap').textContent=L.join('، ');
-}
-drawArm();
-document.addEventListener('change',drawArm);document.addEventListener('input',e=>{if(['hgt','wgt'].includes(e.target.id))drawArm()});
-document.addEventListener('change',count);document.addEventListener('input',e=>{if(['age','hgt','wgt'].includes(e.target.id))count()});
-draw();
-
-const DBX={db:null,uid:null,canWrite:null,isOwner:false};
-function setSaveNote(s){const el=document.getElementById('saveNote');if(el)el.textContent=s}
-async function initDb(){
-  if(!window.claude||!window.claude.use)return;
-  const [user,db]=await Promise.all([claude.use('user'),claude.use('db')]);
-  if(!user||!db)return;
-  DBX.db=db;DBX.uid=await user.id();DBX.canWrite=await user.can('data.write');DBX.isOwner=await user.isOwner();
-  if(DBX.isOwner)watchOwner();
-}
-let SAVING=Promise.resolve();
-function resultText(){
-  if(!LAST)return '';
-  const lab=(id,v)=>{const x=byId(id);if(!x)return v;const o=x.o.find(o=>String(o[1])===String(v));return o?o[0]:v};
-  const L=[];
-  L.push('نتيجة مرآة المزاج');
-  const nm=document.getElementById('pname').value.trim();if(nm)L.push('الاسم: '+nm);
-  L.push('الطبع: '+LAST.tab);
-  L.push('الحرارة: '+LAST.h+' | الرطوبة: '+LAST.m);
-  const sx=LAST.sex==='f'?'أنثى':LAST.sex==='m'?'ذكر':'';
-  const info=[sx,LAST.age?('العمر '+LAST.age):'',LAST.hgt?('الطول '+LAST.hgt):'',LAST.wgt?('الوزن '+LAST.wgt):'',LAST.bmi!=null?('الكتلة '+LAST.bmi):'',LAST.lawn&&COLORS[LAST.lawn]?('اللون '+COLORS[LAST.lawn][0]):''].filter(Boolean);
-  if(info.length)L.push(info.join('، '));
-  L.push('الأجوبة:');
-  for(const id of LAST.shown){const v=LAST.ans[id];if(v===undefined)continue;const x=byId(id);L.push('- '+(x?x.q:id)+' ← '+(v==='na'?'لا أعرف':(LAST.sel&&LAST.sel[id]?LAST.sel[id].join('، '):lab(id,v)))+(id==='m2'&&LAST.m2auto?' (من الطول والوزن)':''))}
-  for(const s of ST){const v=LAST.ans[s.id];if(v===undefined||v==='na')continue;const o=s.o.find(o=>String(o[1])===String(v));L.push('- (الحال) '+s.q+' ← '+(o?o[0]:v))}
-  return L.join('\n');
-}
 const SHEET_URL='%%SHEET_URL%%';
-const NM={h1:'اللمس',h2:'العروق',hr:'الشعر',h4:'زيادة الوزن',h8:'سرعة الغضب',m1:'العضل',m2:'البدن',m7:'الجلد',h3:'الصدر',h7:'حدة الغضب',h6:'النشاط',m3:'المفاصل',m5:'الحفظ والتخيّل',m6:'الصبر على التعب',m4:'بقاء الغضب'};
+const NM={h7:'حدة الغضب',k1:'الإقدام',n1:'النشوء في الصغر',b1:'الرسغ',h1:'اللمس',h8:'سرعة الغضب',k2:'الكلام والحياء',h6:'النشاط',h4:'زيادة الوزن',h2:'العروق',m1:'العضل',m2:'البدن',m7:'الجلد',m4:'بقاء الغضب',m5:'الحفظ والتخيّل',m6:'الصبر على التعب',m3:'المفاصل'};
+const SNM={s1:'الحال: أيهما يؤذيه',s3:'الحال: الفصل الذي يسوء فيه',s2:'الحال: جسمه الآن'};
+function labOf(x){const v=ANS[x.id];if(v===undefined)return '';if(v==='na')return x.na||'لا أعرف';if(SEL[x.id])return SEL[x.id].join('، ');const o=x.o.find(o=>String(o[1])===String(v));return o?o[0]:String(v)}
 function sendSheet(){
-  if(!LAST||!/^https?:\/\//.test(SHEET_URL))return;
-  const lab=(x,v)=>{if(v===undefined)return '';if(v==='na')return 'لا أعرف';if(LAST.sel&&LAST.sel[x.id])return LAST.sel[x.id].join('، ');const o=x.o.find(o=>String(o[1])===String(v));return o?o[0]:String(v)};
-  const st=LAST.state||{};
-  const cols=[['الاسم',document.getElementById('pname').value.trim().slice(0,60)],['الجنس',LAST.sex==='f'?'أنثى':LAST.sex==='m'?'ذكر':''],['العمر',LAST.age],['الطول',LAST.hgt],['الوزن',LAST.wgt],['الكتلة',LAST.bmi==null?'':LAST.bmi],
-    ['اللون',LAST.lawn&&COLORS[LAST.lawn]?COLORS[LAST.lawn][0]:''],['الطبع',LAST.tab],['الحرارة',heatWord(LAST.h)],['الرطوبة',moistWord(LAST.m)],
-    ['الحال الآن',[st.x>0?'حرّ':st.x<0?'برد':'',st.y>0?'رطوبة':st.y<0?'يبس':''].filter(Boolean).join(' و')||'لا شيء']];
-  for(const x of [...CORE,...RES.h,...RES.m].map(byId).filter(x=>x.ax!=='x'||true)){let v=LAST.ans[x.id];let t=lab(x,v);if(x.id==='m2'&&LAST.m2auto){t=['قضيف','وسط','سمين'][Number(v)+1]+' (من الطول والوزن)'}cols.push([NM[x.id]||x.q,t])}
-  for(const x of ST)cols.push([x.id==='s1'?'الحال: أيهما يؤذيه':'الحال: جسمه الآن',lab(x,LAST.ans[x.id])]);
-  cols.push(['البدن مع العروق',M2AUTO?M2AUTO.why.replace(/^و/,''):'']);
+  if(!LASTOK||!LASTR||!/^https?:\/\//.test(SHEET_URL))return;
+  const bi=bmiOf(B.wgt),r=LASTR;
+  const cols=[['المرآة','على ترتيب الموجز'],['الاسم',document.getElementById('pname').value.trim().slice(0,60)],['الجنس',B.sex==='f'?'أنثى':B.sex==='m'?'ذكر':''],['العمر',EN(B.age)],['الطول',EN(B.hgt)],['الوزن',EN(B.wgt)],['الكتلة',bi?+bi.bmi.toFixed(1):''],
+    ['اللون',B.lawn&&COLORS[B.lawn]?COLORS[B.lawn][0]:''],['الطبع',r.tab],['الحرارة',heatWord(r.h)],['الرطوبة',moistWord(r.m)],['الحال الآن',r.acc.join('؛ ')||'لا شيء']];
+  for(const id of shown){const x=byId(id);let t=labOf(x);if(id==='m2'&&bi)t=['قضيف','وسط','سمين'][bi.v+1]+' (من الطول والوزن)';cols.push([NM[id]||x.q,t]);
+    if(x.chg&&ANS[id+'_t']){const tf=TF.find(f=>f[0]===ANS[id+'_t']);cols.push([(NM[id]||x.q)+': منذ متى',tf?tf[1]:''])}}
+  if(!document.getElementById('fatBox').hidden){cols.push(['البدن: منذ الشباب',checkedVals('f1').join('')]);if(!document.getElementById('f2box').hidden)cols.push(['البدن: الجوع',checkedVals('f2').join('')]);if(EN(B.yw))cols.push(['الوزن في العشرين',EN(B.yw)])}
+  for(const s of ST){const v=ANS[s.id];const o=s.o.find(o=>String(o[1])===String(v));cols.push([SNM[s.id],v===undefined?'':v==='na'?'لا أعرف':(o?o[0]:'')])}
+  if(matShown){cols.push(['علامات الخلط',checkedVals('md').join('، ')]);cols.push(['ما سبق الحال',checkedVals('tq').join('، ')]);cols.push(['الخلط الظاهر',MAT?HUM[MAT]:'لا شيء'])}
+  cols.push(['ما لم يُحسب للطبع',DROP.map(d=>d[0]+' '+d[1]).join('\n')]);
   const res=document.querySelector('#out .res');let txt='';
   if(res){const L=[];for(const el of res.children){if(el.id==='saveNote')continue;
-    if(el.tagName==='OL'){for(const li of el.children){const src=li.querySelector('.src');const st=src?src.textContent.trim():'';L.push('• '+li.textContent.replace(st,'').trim()+(st?'\n  '+st:''))}}
-    else{const t=el.textContent.replace(/\s+/g,' ').trim();if(t)L.push(t)}}
+    if(el.tagName==='OL'||el.tagName==='UL'){for(const li of el.children){const src=li.querySelector('.src');const st=src?src.textContent.trim():'';L.push('• '+li.textContent.replace(st,'').trim()+(st?'\n  '+st:''))}}
+    else{const tx=el.textContent.replace(/\s+/g,' ').trim();if(tx)L.push(tx)}}
     txt=L.join('\n')}
   cols.push(['النتيجة كما ظهرت',txt]);
   setSaveNote('جارٍ حفظ النتيجة…');
@@ -497,43 +554,41 @@ function sendSheet(){
   .then(()=>setSaveNote('حُفظت نتيجتك. شكراً لك.'))
   .catch(()=>setSaveNote('تعذّر حفظ النتيجة الآن.'));
 }
-function autoSave(){
-  if(!LAST)return;
-  const rec=Object.assign({},LAST,{name:document.getElementById('pname').value.trim().slice(0,60)});
-  if(!DBX.db||!DBX.uid){setSaveNote('');return}
-  if(DBX.canWrite===false){setSaveNote('');return}
-  setSaveNote('جارٍ حفظ النتيجة…');
-  SAVING=SAVING.then(async()=>{
-    try{
-      const ref=DBX.db.doc('results/'+DBX.uid);
-      const snap=await ref.get();
-      const tries=snap.exists&&Array.isArray(snap.data().tries)?snap.data().tries.slice(-149):[];
-      tries.push(rec);
-      await ref.set({tries,updated:new Date().toISOString()});
-      setSaveNote('حُفظت نتيجتك.');
-    }catch(e){
-      const c=e&&e.code;
-      if(c==='invalid_argument')DBX.canWrite=false;
-      setSaveNote(c==='invalid_argument'?'':c==='quota_exceeded'?'لم تُحفظ النتيجة، لأن مساحة الحفظ امتلأت.':'تعذّر حفظ النتيجة الآن.');
-    }
-  });
-}
-function watchOwner(){
-  const box=document.getElementById('ownerBox'),msg=document.getElementById('ownerMsg'),tb=document.querySelector('#ownerTable tbody');
-  box.hidden=false;msg.textContent='جارٍ التحميل…';
-  const timer=setTimeout(()=>{msg.textContent='تعذّر الوصول إلى النتائج الآن.'},10000);
-  DBX.db.collection('results').onSnapshot(snap=>{
-    if(!snap.metadata.fromCache)clearTimeout(timer);
-    const rows=[];
-    for(const d of snap.docs){const tr=(d.data()||{}).tries;if(Array.isArray(tr))for(const x of tr)rows.push(x)}
-    rows.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
-    document.getElementById('ownerCount').textContent=`(${AR(rows.length)})`;
-    msg.textContent=rows.length?'تظهر هذه القائمة لك وحدك.':'لم تُحفظ نتيجة بعد.';
-    tb.replaceChildren(...rows.map(x=>{const tr=document.createElement('tr');
-      const cells=[String(x.at||'').slice(0,10),x.name||'—',x.tab||'',x.sex==='f'?'أنثى':x.sex==='m'?'ذكر':'—',x.age||'—',x.bmi!=null?String(x.bmi):'—',x.h!=null?String(x.h):'',x.m!=null?String(x.m):''];
-      for(const c of cells){const td=document.createElement('td');td.textContent=AR(c);tr.appendChild(td)}return tr}));
-  },err=>{clearTimeout(timer);msg.textContent='تعذّر تحميل النتائج.'});
-}
+drawArm();count();draw();
 </script>
+<style>#babbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9990;background:var(--bb-bg);border-bottom:1px solid var(--bb-rule);direction:rtl}
+#babbar ol{list-style:none;margin:0 auto;padding:.4rem max(12px,env(safe-area-inset-right,0px)) .4rem max(12px,env(safe-area-inset-left,0px));display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:thin;max-width:64rem}
+#babbar li{flex:0 0 auto;margin:0;padding:0}
+#babbar a{display:block;padding:.1rem .7rem;border:1px solid var(--bb-rule);border-radius:999px;color:var(--bb-fg);text-decoration:none;font-size:.86rem;line-height:1.9;white-space:nowrap;background:transparent;font-family:inherit}
+#babbar a b{color:var(--bb-acc);margin-inline-end:.3rem}
+#babbar a:hover{border-color:var(--bb-acc)}
+#babbar a.on{background:var(--bb-acc);border-color:var(--bb-acc);color:var(--bb-bg)}
+#babbar a.on b{color:var(--bb-bg)}
+#babbar a:focus-visible{outline:2px solid var(--bb-acc);outline-offset:2px}
+@media print{#babbar{display:none}}</style>
+<script>/*babbar v3*/(function(){var tries=0;function go(){if(document.getElementById("babbar")||document.querySelector(".babbar"))return;
+var own=[].slice.call(document.querySelectorAll("body *")).some(function(el){if(el.id==="babbar"||el.closest("#babbar"))return false;var p=getComputedStyle(el).position;return (p==="sticky"||p==="fixed")&&el.querySelectorAll('a[href^="#"]').length>=3&&el.getBoundingClientRect().height<window.innerHeight*0.5});if(own)return;
+var X="nav,footer,figure,table,details,dialog,blockquote,aside,.toc,.card,[hidden],#babbar";
+function pick(t){return [].slice.call(document.querySelectorAll(t)).filter(function(h){return !h.closest(X)&&h.textContent.trim().length>1&&h.offsetParent!==null})}
+var hs=pick("h2");if(hs.length<3){var h3=pick("h3");if(h3.length>=3)hs=h3;else{if(tries++<4)setTimeout(go,800);return}}
+if(hs.length>60)return;
+var ORD=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر"],D="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/[0-9]/g,function(c){return D[c]})}
+var nav=document.createElement("nav");nav.id="babbar";nav.setAttribute("aria-label","الأبواب");var ol=document.createElement("ol");nav.appendChild(ol);var as=[];
+hs.forEach(function(h,i){if(!h.id)h.id="bab-"+(i+1);h.style.scrollMarginTop="3.6rem";
+var t=h.textContent.replace(/\s+/g," ").trim().replace(/\[[^\]]*\]/g,"").replace(/^\s*[\(\[]?[0-9٠-٩]+[\)\]\.\-–]?\s*/,""),n="";
+var m=t.match(/^(?:الباب|الفصل|القسم|الجزء|المقالة|الفن)\s+([^:：—\-]+?)\s*[:：—\-]\s*(.+)$/);if(m){var k=ORD.indexOf(m[1].trim());n=k>=0?ar(k+1):"";t=m[2]}
+if(t.length>42)t=t.slice(0,40)+"…";
+var li=document.createElement("li"),a=document.createElement("a");a.href="#"+h.id;a.dataset.k=h.id;
+if(n){var b=document.createElement("b");b.textContent=n;a.appendChild(b)}a.appendChild(document.createTextNode(t));li.appendChild(a);ol.appendChild(li);as.push(a)});
+document.body.insertBefore(nav,document.body.firstChild);
+function col(){var cs=getComputedStyle(document.body),bg=cs.backgroundColor;if(!bg||bg==="rgba(0, 0, 0, 0)"||bg==="transparent")bg=getComputedStyle(document.documentElement).backgroundColor;if(!bg||bg==="rgba(0, 0, 0, 0)")bg=matchMedia("(prefers-color-scheme: dark)").matches?"#161616":"#ffffff";
+var r=getComputedStyle(document.documentElement),acc=(r.getPropertyValue("--accent")||"").trim()||getComputedStyle(hs[0]).color;
+nav.style.setProperty("--bb-bg",bg);nav.style.setProperty("--bb-fg",cs.color);nav.style.setProperty("--bb-acc",acc);nav.style.setProperty("--bb-rule","color-mix(in srgb, "+cs.color+" 18%, transparent)")}
+col();try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){setTimeout(col,50)});new MutationObserver(function(){setTimeout(col,50)}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]})}catch(e){}
+function on(id){as.forEach(function(a){var x=a.dataset.k===id;a.classList.toggle("on",x);if(x){a.setAttribute("aria-current","true");ol.scrollTo({left:a.offsetLeft-(ol.clientWidth-a.offsetWidth)/2,behavior:"smooth"})}else a.removeAttribute("aria-current")})}
+function upd(){var y=window.innerHeight*0.3,cur="";hs.forEach(function(h){if(h.getBoundingClientRect().top<y)cur=h.id});on(cur)}
+var tk=false;window.addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;upd()})}},{passive:true});upd()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();window.addEventListener("load",function(){setTimeout(go,300)})})()</script>
 </body>
 </html>
