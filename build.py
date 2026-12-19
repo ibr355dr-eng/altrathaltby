@@ -69,8 +69,11 @@ SOCIAL = {
     "instagram": _i('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>', "1.8"),
     "telegram": _i('<path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 9-7"/>', "1.6"),
     "youtube": _i('<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/>', "1.6"),
+    "whatsapp_channel": None,
     "snapchat": _i('<path d="M12 3c3 0 5 2.2 5 5v2l2 .5-1.5 1.5c.5 1.5 2 2.5 3.5 3-1 1-2.5 1-3 1.5l-.5 1.5c-1.5-.3-2.5 0-3.5.8a3 3 0 0 1-4 0c-1-.8-2-1.1-3.5-.8L6 16.5C5.5 16 4 16 3 15c1.5-.5 3-1.5 3.5-3L5 10.5 7 10V8c0-2.8 2-5 5-5z"/>', "1.5"),
 }
+
+SOCIAL["whatsapp_channel"] = SOCIAL["whatsapp"]
 
 def medal():
     pts = []
@@ -92,7 +95,7 @@ def medal():
             f'<rect x="38" y="73" width="24" height="5.5" fill="currentColor"/></g></svg>')
 
 CONTACTS = [("email", "البريد"), ("whatsapp", "واتساب"), ("x", "إكس"), ("instagram", "إنستغرام"), ("tiktok", "تيك توك"),
-            ("telegram", "تيليجرام"), ("youtube", "يوتيوب"), ("snapchat", "سناب شات")]
+            ("telegram", "تيليجرام"), ("youtube", "يوتيوب"), ("snapchat", "سناب شات"), ("whatsapp_channel", "قناة واتساب")]
 
 
 def ar(s):
@@ -373,6 +376,28 @@ def build_about():
     write("about/index.html", page("عن الموقع", f"عن {CFG['name']} ووسائل التواصل.", "/about/", body, "/about/"))
 
 
+def build_links():
+    # صفحة حساباتنا: أيقونات فقط، والرابط مخفي خلفها؛ تُوضع في الملفات الشخصية للمنصات
+    order = [("telegram", "تيليجرام", "#2a7bb5"), ("whatsapp_channel", "واتساب", "#1f7a4d"), ("youtube", "يوتيوب", "#b3261e"),
+             ("x", "إكس", "#1c1915"), ("instagram", "إنستغرام", "#9b3a6b"), ("tiktok", "تيك توك", "#2a2a2a")]
+    tiles = "".join(f'<a class="ln" href="{ESC(CFG[k])}" target="_blank" rel="noopener" style="--c:{col}">{SOCIAL[k]}<span>{l}</span></a>'
+                    for k, l, col in order if (CFG.get(k) or "").strip())
+    css = ("<style>.lnk{max-width:620px;margin:0 auto;padding:36px 16px 60px;text-align:center}"
+           ".lnk .seal{width:96px;height:96px;margin:0 auto 10px;color:var(--accent)}"
+           ".lnk h1{margin:0}.lnk p{color:var(--muted);margin:.3em 0 1.6em}"
+           ".lngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}"
+           ".ln{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 8px;border-radius:var(--r);background:var(--card);"
+           "border:1px solid var(--rule);box-shadow:var(--shadow);color:var(--c);text-decoration:none;font-family:Amiri,serif;font-size:19px;font-weight:700;transition:transform .15s}"
+           ".ln:hover{transform:translateY(-2px);border-color:var(--c)}.ln svg{width:46px;height:46px}"
+           ":root[data-theme=dark] .ln,:root:not([data-theme=light]) .ln{--c2:1}"
+           "@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ln{color:var(--ink)}}:root[data-theme=dark] .ln{color:var(--ink)}"
+           ".lnsite{display:inline-block;margin-top:26px;padding:12px 26px;border-radius:99px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-family:Amiri,serif;font-size:20px;font-weight:700}"
+           "@media (max-width:420px){.lngrid{grid-template-columns:repeat(2,1fr)}}</style>")
+    body = (css + f'<div class="lnk"><div class="seal">{LOGO}</div><h1>{CFG["name"]}</h1><p>{ESC(CFG["tagline"])}</p>'
+            f'<div class="lngrid">{tiles}</div><a class="lnsite" href="/">الموقع: البحوث ومرآة المزاج</a></div>')
+    write("links/index.html", page("حساباتنا", f"حسابات {CFG['name']} في التواصل.", "/links/", body))
+
+
 def build_404():
     body = page_hero("الصفحة غير موجودة", "لعلّ الرابط تغيّر.") + '<div class="wrap page"><a class="btn" href="/">ارجع إلى الرئيسية</a></div>'
     write("404.html", page("الصفحة غير موجودة", "الصفحة المطلوبة غير موجودة.", "/404.html", body).replace("<head>", '<head><meta name="robots" content="noindex">', 1))
@@ -409,12 +434,13 @@ def main():
     if len(slugs) != len(set(slugs)):
         raise SystemExit("رابطان متشابهان لبحثين: " + ", ".join(s for s in slugs if slugs.count(s) > 1))
     last = max([m["date"] for m in research], default=TODAY)
-    urls = [("/", last), ("/mizaj/mizan/", TODAY), ("/about/", TODAY)] + [(f"/category/{c['slug']}/", last) for c in cats]
+    urls = [("/", last), ("/mizaj/mizan/", TODAY), ("/about/", TODAY), ("/links/", TODAY)] + [(f"/category/{c['slug']}/", last) for c in cats]
     build_home(research, cats)
     build_categories(research, cats)
     build_mizaj()
     build_mukhtasar()
     build_about()
+    build_links()
     build_404()
     urls += [(build_research(m), m["date"]) for m in research]
     build_meta(urls, research)
