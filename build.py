@@ -48,7 +48,7 @@ ICONS = {
     "akhlat": _i('<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="16.5" cy="16.5" r="1.2" fill="currentColor"/>'),
     "mujaz": _i('<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>'),
     "mufradat": _i('<path d="M5 19C5 10 10 5 20 4c-.5 9-5.5 15-15 15z"/><path d="M5 19 13 11"/>'),
-    "qawaid": _i('<path d="M12 4v16M7 20h10M5 8h14"/><path d="M5 8l-2.5 6a2.5 2.5 0 0 0 5 0zM19 8l-2.5 6a2.5 2.5 0 0 0 5 0z"/>'),
+    "qawaid": _i('<path d="M5 6h14M6.5 3.5h11L19 6M5 6l1.5-2.5"/><path d="M8 6v12M12 6v12M16 6v12"/><path d="M5.5 18h13M4 21h16"/>'),  # عمود على قاعدته: القاعدة أساس البناء
     "ilaj": _i('<path d="M15 3 10.5 11"/><path d="M4 11h16c0 5-3.5 8-8 8s-8-3-8-8z"/><path d="M9 19v2h6v-2"/>'),
     "aalam": _i('<path d="M20 4c-6 1-11 6-13 13l-2 3"/><path d="M20 4c0 6-4 11-10 12"/><path d="M7 17c2-4 5-7 9-9"/>'),
 }
