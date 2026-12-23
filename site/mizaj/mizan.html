@@ -92,7 +92,7 @@ body.limited .wrap>*:not(h1):not(#limitMsg):not(.note:first-child){display:none!
  <li><b>ثانياً: هل في حالك عارض؟</b> «وأما الأمزجة العارضة: فأن تكون هذه العلامات عارضة، وتكون تلك الأمزجة ضارة». فالعلامة التي حدثت بعد أن لم تكن وتؤذيك لا تُحسب لطبعك.</li>
  <li><b>ثالثاً: علامات الخلط.</b> «وإن كان المزاج مادياً»، أي مع زيادة خلط. تظهر أسئلته لمن تعارضت أجوبته أو ظهر فيه عارض.</li>
 </ul>
-<div class="notice"><b>تنبيه قبل البدء:</b> عند ظهور النتيجة تُحفظ أجوبتك ونتيجتك ومعطياتك (الاسم إن كتبتَه، والجنس والعمر والطول والوزن واللون)، ولا يطّلع عليها إلا القائم على الموقع، لخدمة البحث في الأمزجة. وضغطك زر «اعرض موضعي» موافقة على ذلك.</div>
+<div class="notice"><b>تنبيه قبل البدء:</b> عند ظهور النتيجة، أو إن خرجتَ قبل ظهورها، تُحفظ أجوبتك ونتيجتك ومعطياتك (الاسم إن كتبتَه، والجنس والعمر والطول والوزن واللون)، ولا يطّلع عليها إلا القائم على الموقع، لخدمة البحث في الأمزجة. وضغطك زر «اعرض موضعي» موافقة على ذلك.</div>
 
 <h2>عنك</h2>
 <fieldset><legend>الاسم (اختياري)</legend>
@@ -455,7 +455,7 @@ document.getElementById('go').addEventListener('click',()=>{
     if(add.length){shown=[...CORE,...add];
       document.getElementById('moreNote').innerHTML=`<p class="warn">تعارضت أجوبتك أو قلّت في ${why.join(' و')}، فهذه أسئلة تفصل فيها.</p>`;
       document.getElementById('more').innerHTML=add.map((id,i)=>fieldHTML(byId(id),CORE.length+i+1)).join('');
-      count();document.getElementById('moreNote').scrollIntoView({behavior:'smooth'});return}
+      count();goLabel(true);document.getElementById('moreNote').scrollIntoView({behavior:'smooth'});return}
   }
   if(stage===2){
     stage=3;
@@ -464,7 +464,7 @@ document.getElementById('go').addEventListener('click',()=>{
       if(needMore('h')||needMore('m')||confidence('h').label==='منخفضة')w.push('ما زالت أجوبتك متعارضة أو قليلة');
       const mb=document.getElementById('matBox');mb.hidden=false;
       document.getElementById('matWhy').textContent=w.join('، و')+'. فهذه علامات الخلط الزائد في الموجز، تبيّن هل في حالك مادة، فيُسقط من حساب طبعك ما يوافقها.';
-      mb.scrollIntoView({behavior:'smooth'});return}
+      goLabel(true);mb.scrollIntoView({behavior:'smooth'});return}
   }
   const mt=matter();MAT=mt?mt.h:null;MAT_WHY=mt?mt.why:[];
   const rr=calc(false);
@@ -472,14 +472,14 @@ document.getElementById('go').addEventListener('click',()=>{
     if(add.length){const n0=shown.length;shown=[...shown,...add];
       document.getElementById('more').insertAdjacentHTML('beforeend',add.map((id,i)=>fieldHTML(byId(id),n0+i+1)).join(''));
       document.getElementById('moreNote').innerHTML='<p class="warn">بعد إسقاط ما لا يُحسب لطبعك قلّت الأجوبة، فهذه أسئلة أخرى.</p>';
-      count();document.getElementById('moreNote').scrollIntoView({behavior:'smooth'});return}}
+      count();goLabel(true);document.getElementById('moreNote').scrollIntoView({behavior:'smooth'});return}}
   if(!useAllowed())return;
-  draw();if(LASTOK){const sg=useSig(),sent=sentGet();if(!sent.includes(sg)){sent.push(sg);try{localStorage.setItem('mizan_sent',JSON.stringify(sent.slice(-20)))}catch(e){}sendSheet()}else setSaveNote('حُفظت نتيجتك. شكراً لك.')}
+  goLabel(false);draw();if(LASTOK){FULLSENT=true;const sg=useSig(),sent=sentGet();if(!sent.includes(sg)){sent.push(sg);try{localStorage.setItem('mizan_sent',JSON.stringify(sent.slice(-20)))}catch(e){}sendSheet()}else setSaveNote('حُفظت نتيجتك. شكراً لك.')}
   document.getElementById('out').scrollIntoView({behavior:'smooth'});
 });
 document.getElementById('reset').addEventListener('click',()=>{
   LASTOK=false;['pname','age','hgt','wgt','lawn','yw'].forEach(id=>document.getElementById(id).value='');for(const k of Object.keys(B))delete B[k];
-  stage=1;shown=[...CORE];matShown=false;MAT=null;MAT_WHY=[];document.getElementById('matBox').hidden=true;
+  stage=1;shown=[...CORE];matShown=false;goLabel(false);SID=newSid();FULLSENT=false;PARTSIG='';MAT=null;MAT_WHY=[];document.getElementById('matBox').hidden=true;
   document.getElementById('more').innerHTML='';document.getElementById('moreNote').innerHTML='';document.getElementById('f1o').dataset.k='';
   document.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(i=>i.checked=false);
   for(const k of Object.keys(ANS))delete ANS[k];document.getElementById('out').innerHTML='';count();draw();drawArm();window.scrollTo({top:0,behavior:'smooth'});
@@ -532,28 +532,45 @@ const SHEET_URL='%%SHEET_URL%%';
 const NM={h7:'حدة الغضب',k1:'الإقدام',n1:'النشوء في الصغر',b1:'الرسغ',h1:'اللمس',h8:'سرعة الغضب',k2:'الكلام والحياء',h6:'النشاط',h4:'زيادة الوزن',h2:'العروق',m1:'العضل',m2:'البدن',m7:'الجلد',m4:'بقاء الغضب',m5:'الحفظ والتخيّل',m6:'الصبر على التعب',m3:'المفاصل'};
 const SNM={s1:'الحال: أيهما يؤذيه',s3:'الحال: الفصل الذي يسوء فيه',s2:'الحال: جسمه الآن'};
 function labOf(x){const v=ANS[x.id];if(v===undefined)return '';if(v==='na')return x.na||'لا أعرف';if(SEL[x.id])return SEL[x.id].join('، ');const o=x.o.find(o=>String(o[1])===String(v));return o?o[0]:String(v)}
-function sendSheet(){
-  if(!LASTOK||!LASTR||!/^https?:\/\//.test(SHEET_URL))return;
-  const bi=bmiOf(B.wgt),r=LASTR;
-  const cols=[['المرآة','على ترتيب الموجز'],['الاسم',document.getElementById('pname').value.trim().slice(0,60)],['الجنس',B.sex==='f'?'أنثى':B.sex==='m'?'ذكر':''],['العمر',EN(B.age)],['الطول',EN(B.hgt)],['الوزن',EN(B.wgt)],['الكتلة',bi?+bi.bmi.toFixed(1):''],
-    ['اللون',B.lawn&&COLORS[B.lawn]?COLORS[B.lawn][0]:''],['الطبع',r.tab],['الحرارة',heatWord(r.h)],['الرطوبة',moistWord(r.m)],['الحال الآن',r.acc.join('؛ ')||'لا شيء']];
+function sendSheet(partial){
+  if(!/^https?:\/\//.test(SHEET_URL))return;
+  if(!partial&&(!LASTOK||!LASTR))return;
+  const bi=bmiOf(B.wgt),r=partial?{tab:'',h:null,m:null,acc:[]}:LASTR;
+  const cols=[['المرآة','على ترتيب الموجز'],['الحفظ',partial?'لم يُكمل: خرج قبل ظهور النتيجة':'كامل'],['الجلسة',SID],['الاسم',document.getElementById('pname').value.trim().slice(0,60)],['الجنس',B.sex==='f'?'أنثى':B.sex==='m'?'ذكر':''],['العمر',EN(B.age)],['الطول',EN(B.hgt)],['الوزن',EN(B.wgt)],['الكتلة',bi?+bi.bmi.toFixed(1):''],
+    ['اللون',B.lawn&&COLORS[B.lawn]?COLORS[B.lawn][0]:''],['الطبع',r.tab],['الحرارة',partial?'':heatWord(r.h)],['الرطوبة',partial?'':moistWord(r.m)],['الحال الآن',partial?'':(r.acc.join('؛ ')||'لا شيء')]];
   for(const id of shown){const x=byId(id);let t=labOf(x);if(id==='m2'&&bi)t=['قضيف','وسط','سمين'][bi.v+1]+' (من الطول والوزن)';cols.push([NM[id]||x.q,t]);
     if(x.chg&&ANS[id+'_t']){const tf=TF.find(f=>f[0]===ANS[id+'_t']);cols.push([(NM[id]||x.q)+': منذ متى',tf?tf[1]:''])}}
   if(!document.getElementById('fatBox').hidden){cols.push(['البدن: منذ الشباب',checkedVals('f1').join('')]);if(!document.getElementById('f2box').hidden)cols.push(['البدن: الجوع',checkedVals('f2').join('')]);if(EN(B.yw))cols.push(['الوزن في العشرين',EN(B.yw)])}
   for(const s of ST){const v=ANS[s.id];const o=s.o.find(o=>String(o[1])===String(v));cols.push([SNM[s.id],v===undefined?'':v==='na'?'لا أعرف':(o?o[0]:'')])}
   if(matShown){cols.push(['علامات الخلط',checkedVals('md').join('، ')]);cols.push(['ما سبق الحال',checkedVals('tq').join('، ')]);cols.push(['الخلط الظاهر',MAT?HUM[MAT]:'لا شيء'])}
   cols.push(['ما لم يُحسب للطبع',DROP.map(d=>d[0]+' '+d[1]).join('\n')]);
-  const res=document.querySelector('#out .res');let txt='';
+  const res=partial?null:document.querySelector('#out .res');let txt=partial?'لم تظهر له نتيجة؛ خرج بعد أن ضغط «اعرض موضعي» وقبل تمام الأسئلة.':'';
   if(res){const L=[];for(const el of res.children){if(el.id==='saveNote')continue;
     if(el.tagName==='OL'||el.tagName==='UL'){for(const li of el.children){const src=li.querySelector('.src');const st=src?src.textContent.trim():'';L.push('• '+li.textContent.replace(st,'').trim()+(st?'\n  '+st:''))}}
     else{const tx=el.textContent.replace(/\s+/g,' ').trim();if(tx)L.push(tx)}}
     txt=L.join('\n')}
   cols.push(['النتيجة كما ظهرت',txt]);
+  const body=JSON.stringify({v:2,sheet:'mizan',cols});
+  if(partial){let ok=false;try{ok=navigator.sendBeacon(SHEET_URL,new Blob([body],{type:'text/plain;charset=utf-8'}))}catch(e){}
+    if(!ok)try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body})}catch(e){}
+    return}
   setSaveNote('جارٍ حفظ النتيجة…');
-  fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({v:2,sheet:'mizan',cols})})
+  fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body})
   .then(()=>setSaveNote('حُفظت نتيجتك. شكراً لك.'))
   .catch(()=>setSaveNote('تعذّر حفظ النتيجة الآن.'));
 }
+// حفظ من خرج قبل ظهور النتيجة: بعد أن ضغط «اعرض موضعي» مرة (وهي موافقته)، ولم تُحفظ نتيجته الكاملة
+function newSid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+let SID=newSid(),FULLSENT=false,PARTSIG='';
+function goLabel(more){const g=document.getElementById('go');g.textContent=more?'أجبتُ، فاعرض موضعي':'اعرض موضعي'}
+function sendPartial(){
+  if(stage<2||FULLSENT)return;
+  try{read();calc(false)}catch(e){}
+  const sg=useSig();if(sg===PARTSIG)return;PARTSIG=sg;
+  try{sendSheet(true)}catch(e){}
+}
+addEventListener('pagehide',sendPartial);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sendPartial()});
 drawArm();count();draw();
 </script>
 <style>#babbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9990;background:var(--bb-bg);border-bottom:1px solid var(--bb-rule);direction:rtl}
